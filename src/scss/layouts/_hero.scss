@@ -1,75 +1,294 @@
 @use '../util' as u;
 
-.hero{
-    background: hsl(from var(--primary-blue) h s l / .8);
-    height: calc(100vh - 90px);
-    background-image: url(/images/hero-img.jpg);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-blend-mode: darken;
-
-    animation: fade-up .8s;
-
-    border-bottom-left-radius: u.rem(100);
-
+.hero {
     position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    // viewport minus the header's height
+    min-height: calc(100vh - #{u.rem(73)});
+    min-height: calc(100svh - #{u.rem(73)});
+    padding: u.rem(32) u.rem(20) u.rem(40);
+    background: var(--navy);
+    color: var(--off-white);
 
-    &--resources{
-        height: calc(100vh - 270px);
+    &__inner {
+        width: 100%;
+        max-width: u.rem(1200);
+        margin-inline: auto;
+        display: grid;
+        gap: u.rem(32);
     }
 
-    &__kicker{
-        color: hsl(from var(--grayish-blue) h s l / .4);
-        margin-bottom: u.rem(8);
+    &__copy {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        justify-items: center;
+        gap: u.rem(16);
+        text-align: center;
     }
 
-    &__page-title{
-        color: var(--white);
-        margin-bottom: u.rem(16);
-
-        &--yellow{
-            color: var(--accent-yellow);
-        }
+    &__kicker {
+        font-size: u.rem(12);
+        font-weight: bold;
+        letter-spacing: u.rem(1.6);
+        text-transform: uppercase;
+        color: var(--accent-yellow);
     }
 
-    &__page-description{
-        color: var(--very-grayish-blue);
+    &__title {
+        font-size: u.rem(40);
+        line-height: 1.02;
     }
 
-    &__info{
+    &__title-accent {
+        display: block;
+        color: var(--accent-yellow);
+    }
+
+    &__description {
+        max-width: 48ch;
+        line-height: 1.45;
+        color: var(--muted-ink);
+    }
+
+    &__actions {
+        display: grid;
+        gap: u.rem(10);
+        width: 100%;
+        max-width: u.rem(420);
+        margin-top: u.rem(4);
+    }
+
+    &__btn {
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: u.rem(32);
-        margin-top: u.rem(28);
+        gap: u.rem(10);
+        padding: u.rem(14) u.rem(24);
+        border: u.rem(2) solid transparent;
+        border-radius: u.rem(10);
+        font-size: u.rem(18);
+        font-weight: bold;
+        text-decoration: none;
+        transition: transform .25s, background-color .25s, border-color .25s;
 
-        &--resources{
-            margin-top: unset;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+        &:focus-visible {
+            outline: u.rem(2) solid var(--off-white);
+            outline-offset: u.rem(3);
         }
 
-        @include u.breakpointUp(medium) {
-            margin-top: unset;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+        &--primary {
+            background: var(--accent-yellow);
+            color: var(--black);
         }
 
+        &--ghost {
+            border-color: hsl(from var(--off-white) h s l / .4);
+            color: var(--off-white);
+
+            &:hover {
+                border-color: var(--accent-yellow);
+                background: hsl(from var(--accent-yellow) h s l / .1);
+            }
+        }
     }
 
-    &__btns{
-        display: flex;
-        flex-direction: column;
-        gap: u.rem(14);
+    // Visual
 
-        @include u.breakpointUp(medium) {
-            flex-direction: row;
+    &__visual {
+        position: relative;
+        width: 100%;
+        max-width: u.rem(520);
+        margin-inline: auto;
+    }
+
+    &__chart {
+        display: block;
+        width: 100%;
+        aspect-ratio: 520 / 220; // trims the empty top and bottom of the viewBox
+    }
+
+    &__gridline {
+        stroke: hsl(from var(--off-white) h s l / .07);
+    }
+
+    &__candle {
+        stroke-width: 2;
+
+        &--up {
+            stroke: var(--candle-up);
+            fill: var(--candle-up);
+        }
+
+        &--down {
+            stroke: var(--candle-down);
+            fill: var(--candle-down);
+        }
+
+        rect {
+            stroke: none;
+        }
+    }
+
+    &__trend {
+        fill: none;
+        stroke: var(--accent-yellow);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &__chip {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: u.rem(8);
+        padding: u.rem(8) u.rem(14);
+        border-radius: u.rem(12);
+        background: var(--white);
+        color: var(--black);
+        font-size: u.rem(14);
+        font-weight: bold;
+        box-shadow: 0 u.rem(10) u.rem(24) hsl(from var(--black) h s l / .4);
+
+        strong {
+            font-size: u.rem(22);
+        }
+
+        &--demo {
+            top: u.rem(-18);
+            right: u.rem(-6);
+        }
+
+        &--bots {
+            bottom: u.rem(-6);
+            left: u.rem(-6);
+        }
+    }
+
+    &__chip-dot {
+        width: u.rem(10);
+        height: u.rem(10);
+        border-radius: 50%;
+        background: var(--candle-up);
+    }
+
+    &__note {
+        margin-top: u.rem(12);
+        text-align: right;
+        font-size: u.rem(12);
+        color: var(--muted-ink);
+    }
+
+    @include u.breakpointUp(medium) {
+        min-height: calc(100vh - #{u.rem(81)});
+        min-height: calc(100svh - #{u.rem(81)});
+    }
+
+    @include u.breakpointUp(large) {
+        padding: u.rem(40);
+
+        // the visual is positioned against the whole section, not the grid
+        &__copy {
+            justify-items: start;
+            width: 46%;
+            gap: u.rem(22);
+            text-align: left;
+        }
+
+        &__title {
+            font-size: clamp(#{u.rem(48)}, 4.8vw, #{u.rem(68)});
+        }
+
+        &__description {
+            font-size: u.rem(20);
+        }
+
+        &__actions {
+            display: flex;
+            flex-wrap: wrap;
+            width: auto;
+            max-width: none;
+        }
+
+        &__visual {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 64%;
+            max-width: none;
+        }
+
+        &__chart-area {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent 8%, black 52%);
+        }
+
+        &__chart {
+            flex-shrink: 0;
+            aspect-ratio: 520 / 360;
+        }
+
+        &__chip--demo {
+            top: 12%;
+            right: 5%;
+        }
+
+        &__chip--bots {
+            left: auto;
+            right: 42%;
+            bottom: 11%;
+        }
+
+        &__note {
+            position: absolute;
+            right: u.rem(28);
+            bottom: u.rem(14);
+        }
+    }
+}
+
+// Motion only for visitors who have not asked to reduce it
+@media (prefers-reduced-motion: no-preference) {
+    .hero {
+        &__copy > * {
+            animation: hero-rise .6s ease-out backwards;
+        }
+
+        @for $i from 1 through 4 {
+            &__copy > :nth-child(#{$i}) {
+                animation-delay: #{$i * .08}s;
+            }
+        }
+
+        &__candle {
+            animation: hero-appear .35s ease-out backwards;
+            animation-delay: calc(.3s + var(--i) * 60ms);
+        }
+
+        &__trend {
+            stroke-dasharray: 1;
+            animation: hero-draw 1.6s ease-in-out .7s backwards;
+        }
+
+        &__chip {
+            animation:
+                hero-appear .5s ease-out 1.6s backwards,
+                hero-float 5s ease-in-out 2.1s infinite;
+
+            &--bots {
+                animation-delay: 1.8s, 3.6s;
+            }
+        }
+
+        &__btn:hover {
+            transform: translateY(u.rem(-4));
         }
     }
 }

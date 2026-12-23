@@ -32,3 +32,28 @@
         transform: translateY(0);
     }
 }
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(u.rem(20));
+    }
+}
+
+@keyframes hero-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes hero-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes hero-float {
+    50% {
+        transform: translateY(u.rem(-8));
+    }
+}
