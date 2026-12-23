@@ -74,6 +74,7 @@ function Hero() {
               <strong>11</strong> free Deriv bots
             </li>
           </ul>
+          <p className="hero__note">Illustration only</p>
         </div>
       </div>
     </section>
