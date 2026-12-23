@@ -30,16 +30,7 @@
     }
 
     &__kicker {
-        font-size: u.rem(12);
-        font-weight: bold;
-        letter-spacing: u.rem(1.6);
-        text-transform: uppercase;
         color: var(--accent-yellow);
-    }
-
-    &__title {
-        font-size: u.rem(40);
-        line-height: 1.02;
     }
 
     &__title-accent {
@@ -49,7 +40,6 @@
 
     &__description {
         max-width: 48ch;
-        line-height: 1.45;
         color: var(--muted-ink);
     }
 
@@ -69,8 +59,6 @@
         padding: u.rem(14) u.rem(24);
         border: u.rem(2) solid transparent;
         border-radius: u.rem(10);
-        font-size: u.rem(18);
-        font-weight: bold;
         text-decoration: none;
         transition: transform .25s, background-color .25s, border-color .25s;
 
@@ -149,13 +137,7 @@
         border-radius: u.rem(12);
         background: var(--white);
         color: var(--black);
-        font-size: u.rem(14);
-        font-weight: bold;
         box-shadow: 0 u.rem(10) u.rem(24) hsl(from var(--black) h s l / .4);
-
-        strong {
-            font-size: u.rem(22);
-        }
 
         &--demo {
             top: u.rem(-18);
@@ -177,8 +159,6 @@
 
     &__note {
         margin-top: u.rem(12);
-        text-align: right;
-        font-size: u.rem(12);
         color: var(--muted-ink);
     }
 
@@ -196,14 +176,6 @@
             width: 46%;
             gap: u.rem(22);
             text-align: left;
-        }
-
-        &__title {
-            font-size: clamp(#{u.rem(48)}, 4.8vw, #{u.rem(68)});
-        }
-
-        &__description {
-            font-size: u.rem(20);
         }
 
         &__actions {
