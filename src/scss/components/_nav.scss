@@ -10,7 +10,7 @@
     padding: u.rem(8);
     background: none;
     border: 0;
-    color: var(--copy-blue);
+    color: var(--white);
 }
 
 .header__primary-nav-list a{
@@ -18,14 +18,14 @@
     text-decoration: none;
 }
 
-// Underline the current page on desktop
-.header__primary-nav-list a[aria-current="page"]{
-    @include u.breakpointUp(medium) {
-        &::after{
-            width: 100%;
-        }
-    }
-}
+// //Underline the current page on desktop
+// .header__primary-nav-list a[aria-current="page"]{
+//     @include u.breakpointUp(medium) {
+//         &::after{
+//             width: 100%;
+//         }
+//     }
+// }
 
 // Mobile drawer
 .priNav{
@@ -39,7 +39,7 @@
         width: 60%;
         overflow-y: auto;
 
-        background: var(--primary-blue);
+        background: var(--navy);
 
         // hidden also removes the closed menu from the Tab order
         visibility: hidden;
@@ -62,7 +62,7 @@
             &:hover,
             &:focus-visible{
                 padding-left: u.rem(36);
-                background: hsl(from var(--black) h s l / .6);
+                background: hsl(from var(--white) h s l / .12);
                 color: var(--accent-yellow);
             }
 

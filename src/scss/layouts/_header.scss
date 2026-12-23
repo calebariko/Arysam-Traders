@@ -7,7 +7,7 @@
     animation: fade-down .6s;
 
     @include u.breakpointUp(medium) {
-        padding-block: u.rem(8);
+        padding-block: u.rem(4);
     }
 
     @include u.breakpoint(small) {
@@ -20,42 +20,50 @@
 
     &__logo-name{
         pointer-events: none;
-        color: var(--primary-blue);
+        color: var(--white);
+        font-size: u.rem(18);
+        font-weight: bold;
+        letter-spacing: u.rem(2);
+        text-transform: uppercase;
+
+        .second-name{
+            color: var(--accent-yellow);
+        }
     }
 
     &__logo-image{
+        display: flex;
+        padding: u.rem(4);
+        background: var(--white);
+        border-radius: 50%;
         img{
-            width: 40px;
+            width: u.rem(34);
         }
     }
 
     &__primary-nav-list{
         a{
+            font-size: u.rem(18);
+            font-weight: 600;
+            text-transform: capitalize;
+
             @include u.breakpointUp(medium) {
-                position: relative;
-                color: var(--primary-blue);
-    
-                &::after{
-                    content: '';
-                    width: 0;
-                    height: u.rem(3);
-                    background: var(--primary-blue);
-                    position: absolute;
-                    bottom: u.rem(-4);
-                    left: 0;
-                    transition: .3s ease-in-out;
-    
+                padding: u.rem(8) u.rem(14);
+                border-radius: 100vw;
+                font-size: u.rem(15);
+                color: hsl(203, 25%, 85%);
+                transition: color .3s, background-color .3s;
+
+                &:hover,
+                &[aria-current="page"]{
+                    color: var(--white);
+                    background: hsl(from var(--white) h s l / .12);
                 }
-    
-                &:hover::after{
-                    width: 100%;
-                }
-                
             }
         }
         
         @include u.breakpointUp(medium) {
-            gap: u.rem(20);
+            gap: u.rem(6);
 
         }
     }
@@ -75,11 +83,16 @@
 
 }
 
+#header :focus-visible{
+    outline: u.rem(2) solid var(--accent-yellow);
+    outline-offset: u.rem(2);
+}
+
 #header.active{
     position: fixed;
     z-index: 888;
-    background: var(--white);
-    box-shadow: u.rem(0) u.rem(2) u.rem(6) hsl(from var(--copy-blue) h s l / .5);
+    background: var(--navy);
+    box-shadow: u.rem(0) u.rem(2) u.rem(6) hsl(from var(--black) h s l / .4);
     width: 100%;
     max-width: unset;
     animation: slideIn 0.5s ease forwards;
