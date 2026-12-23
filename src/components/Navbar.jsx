@@ -7,12 +7,28 @@ const DESKTOP_QUERY = "(min-width: 768.99px)";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef(null);
   const openButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
+
+  // ← NEW (this whole effect): slim the header once the page is scrolled
+  useEffect(() => {
+    // Two thresholds stop flickering when the header changes height
+    const handleScroll = () => {
+      setIsScrolled((wasScrolled) =>
+        wasScrolled ? window.scrollY > 20 : window.scrollY > 80
+      );
+    };
+
+    handleScroll(); // the page may load already scrolled
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Everything here applies only while the mobile menu is open
   useEffect(() => {
@@ -60,7 +76,7 @@ function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <header className="container container--header" id="header">
+    <header className={`container container--header ${isScrolled ? "is-scrolled" : ""}`} id="header">
       <div className="header flex">
         <Link to="/" className="header__logo flex">
           <span className="header__logo-image">

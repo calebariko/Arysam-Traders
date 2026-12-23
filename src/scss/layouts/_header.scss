@@ -88,17 +88,24 @@
     outline-offset: u.rem(2);
 }
 
-#header.active{
-    position: fixed;
+#header{
+    position: sticky;
+    top: 0;
     z-index: 888;
-    background: var(--navy);
-    box-shadow: u.rem(0) u.rem(2) u.rem(6) hsl(from var(--black) h s l / .4);
-    width: 100%;
-    max-width: unset;
-    animation: slideIn 0.5s ease forwards;
+    transition: padding .3s, box-shadow .3s;
+
+    &.is-scrolled{
+        padding-block: u.rem(6);
+        box-shadow: u.rem(0) u.rem(6) u.rem(20) hsl(from var(--black) h s l / .35);
+    }
 }
 
-@keyframes slideIn {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(0); }
+html {
+    scroll-padding-top: u.rem(90);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header {
+        transition: none;
+    }
 }

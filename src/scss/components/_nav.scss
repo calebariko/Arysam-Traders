@@ -18,15 +18,6 @@
     text-decoration: none;
 }
 
-// //Underline the current page on desktop
-// .header__primary-nav-list a[aria-current="page"]{
-//     @include u.breakpointUp(medium) {
-//         &::after{
-//             width: 100%;
-//         }
-//     }
-// }
-
 // Mobile drawer
 .priNav{
 
