@@ -1,14 +1,10 @@
-import { Link, Outlet } from "react-router"
-
-Link, Outlet
+import { Outlet } from "react-router"
+import Navbar from "../components/Navbar"
 
 function Layout() {
   return (
     <>
-      <nav>
-        <Link to="/">Home</Link> | <Link to="/courses">Courses</Link> |{' '}
-        <Link to="/resources">Resources</Link>
-      </nav>
+      <Navbar />
       <main>
         <Outlet />
       </main>

@@ -1,5 +1,33 @@
 @use '../util' as u;
 
+// Logo link
+.header__logo{
+    text-decoration: none;
+}
+
+// Menu icon buttons
+.header__menu{
+    padding: u.rem(8);
+    background: none;
+    border: 0;
+    color: var(--copy-blue);
+}
+
+.header__primary-nav-list a{
+    display: block;
+    text-decoration: none;
+}
+
+// Underline the current page on desktop
+.header__primary-nav-list a[aria-current="page"]{
+    @include u.breakpointUp(medium) {
+        &::after{
+            width: 100%;
+        }
+    }
+}
+
+// Mobile drawer
 .priNav{
 
     @include u.breakpoint(medium) {
@@ -9,45 +37,46 @@
         bottom: 0;
         right: 0;
         width: 60%;
+        overflow-y: auto;
 
         background: var(--primary-blue);
 
+        // hidden also removes the closed menu from the Tab order
+        visibility: hidden;
         transform: translateX(100%);
-        transition: all .3s ease-in-out;
- 
-        li{
-            padding: u.rem(10) u.rem(20);
-            transition: .3s ease-in-out;
-            cursor: pointer;
+        transition: transform .3s ease-in-out, visibility 0s .3s;
 
-            &:first-child{
-                padding-top: u.rem(10);
-            }
-
-            &:hover{
-                background: hsl(from var(--black) h s l / .6);
-                border-radius: 100vw;
-
-                a{
-                    color: var(--accent-yellow);
-                    padding-left: u.rem(16);
-                }
-            }
+        &.active{
+            visibility: visible;
+            transform: translateX(0);
+            transition: transform .3s ease-in-out;
         }
-        
+
         a{
+            padding: u.rem(10) u.rem(20);
+            border-radius: 100vw;
             color: var(--white);
-            transition: .3s ease-in-out;
+            // name each property: "all" would delay the inherited visibility
+            transition: color .3s, padding .3s, background-color .3s;
+
+            &:hover,
+            &:focus-visible{
+                padding-left: u.rem(36);
+                background: hsl(from var(--black) h s l / .6);
+                color: var(--accent-yellow);
+            }
+
+            &[aria-current="page"]{
+                color: var(--accent-yellow);
+            }
         }
     }
 
     .closeMenu{
-        margin-inline: u.rem(20);
-        margin-top: u.rem(28);
-
-        path{
-            fill: var(--white);
-        }
+        margin-inline: u.rem(12);
+        margin-top: u.rem(20);
+        color: var(--white);
+        transition: transform .3s ease-in-out;
     }
 }
 
@@ -61,6 +90,11 @@
     }
 }
 
-.active{
-    transform: translateX(0);
+@media (prefers-reduced-motion: reduce) {
+    .priNav,
+    .priNav.active,
+    .priNav a,
+    .overlay{
+        transition: none;
+    }
 }
