@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 import HeroChart from "./HeroChart";
+import { GENERAL_ENQUIRY_MESSAGE, getWhatsAppUrl } from "../data/contact";
 
-const WHATSAPP_URL =
-  "https://wa.me/254117226215?text=Hello,%20I%20am%20interested%20in%20learning%20more%20about%20synthetic%20indices%20trading!";
+const WHATSAPP_URL = getWhatsAppUrl(GENERAL_ENQUIRY_MESSAGE);
 
 function Hero() {
   return (
@@ -74,7 +74,6 @@ function Hero() {
               <strong>11</strong> free Deriv bots
             </li>
           </ul>
-          <p className="hero__note">Illustration only</p>
         </div>
       </div>
     </section>
