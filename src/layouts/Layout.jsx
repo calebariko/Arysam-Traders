@@ -1,16 +1,22 @@
-import { Outlet, useLocation } from "react-router"
-import Navbar from "../components/Navbar"
 import { useEffect } from "react";
+import { Outlet, useLocation, useNavigationType } from "react-router"
+import Navbar from "../components/Navbar"
 
 function Layout() {
   const location = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    if (!location.hash) return
+    if (location.hash) {
+      // strips hash from id
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else if (navigationType !== "POP") {
+      // let browser restore position
+      window.scrollTo(0, 0);
+    }
 
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()
-  }, [location])
-  
+  }, [location, navigationType])
+
   return (
     <>
       <Navbar />
