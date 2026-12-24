@@ -48,6 +48,25 @@
     }
 }
 
+// STATS
+
+.stats {
+    &__value{
+        font-size: u.rem(36);
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+
+        @include u.breakpointUp(medium) {
+            font-size: u.rem(48);
+        }
+    }
+
+    &__label{
+        font-size: u.rem(14);
+    }
+}
+
 // ABOUT
 
 .about{
