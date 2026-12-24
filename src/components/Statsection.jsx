@@ -4,10 +4,14 @@ import useInView from "../hooks/useInView";
 
 function Statsection() {
   const [ref, isInView] = useInView(0.5);
-    const progress = useCountUp(100, isInView);
-    
+  const progress = useCountUp(100, isInView);
+
   return (
-    <section className="stats" aria-label="Arysam Traders at a glance" ref={ref}>
+    <section
+      className="stats"
+      aria-label="Arysam Traders at a glance"
+      ref={ref}
+    >
       <dl className="stats__list">
         {Stats.map((stat) => {
           const { value, suffix, label } = stat;

@@ -11,7 +11,7 @@
         width: u.rem(36);
         height: u.rem(4);
         position: absolute;
-        background-color: var(--primary-blue);
+        background-color: var(--accent-yellow);
         border-radius: u.rem(2);
 
         @include u.breakpointUp(medium) {

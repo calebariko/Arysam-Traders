@@ -1,80 +1,101 @@
-@use '../util' as u;
+@use "../util" as u;
 
-.about{
-    padding-top: u.rem(50);
-    scroll-margin-top: u.rem(170);
-    
-    @include u.breakpointUp(medium) {
-        padding-block: u.rem(80);
+// Layout and colour only: type sizes live in globals/_typography.scss
+.about {
+  padding: u.rem(56) u.rem(20);
+  background: var(--navy);
+  color: var(--off-white);
 
+  &__inner {
+    display: grid;
+    gap: u.rem(40);
+    max-width: u.rem(1100);
+    margin-inline: auto;
+
+    @include u.breakpointUp(large) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: u.rem(72);
+    }
+  }
+
+  &__title {
+    margin-inline: 0;
+  }
+
+  &__lead {
+    margin-top: u.rem(28);
+  }
+
+  &__focus {
+    margin-top: u.rem(24);
+    padding-left: u.rem(16);
+    border-left: u.rem(4) solid var(--accent-yellow);
+  }
+
+  &__steps {
+    counter-reset: step;
+  }
+
+  &__step {
+    position: relative;
+    padding: 0 0 u.rem(32) u.rem(60);
+    counter-increment: step;
+
+    &:last-child {
+      padding-bottom: 0;
     }
 
-    &__content{
-        display: flex;
-        flex-direction: column;
-        gap: u.rem(20);
-
-        @include u.breakpointUp(medium){
-            flex-direction: row-reverse;
-            align-items: center;
-            justify-content: center;
-        }
+    // numbered circle
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: u.rem(40);
+      height: u.rem(40);
+      border: u.rem(2) solid var(--accent-yellow);
+      border-radius: 50%;
+      color: var(--accent-yellow);
+      font-weight: bold;
     }
 
-    &__text{
-        padding-inline: u.rem(14);
-        flex-basis: 50%;
+    // line joining one circle to the next
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: u.rem(46);
+      bottom: u.rem(6);
+      left: u.rem(19);
+      width: u.rem(2);
+      background: hsl(from var(--off-white) h s l / 0.2);
     }
+  }
 
-    &__header{
-        margin-bottom: u.rem(28);
-        color: var(--primary-blue);
+  &__step-title {
+    margin-bottom: u.rem(6);
+  }
+
+  &__step-text {
+    color: var(--muted-ink);
+  }
+}
+
+// Steps fade up one after another, only for people who accept motion
+@media (prefers-reduced-motion: no-preference) {
+  .about__step {
+    opacity: 0;
+  }
+
+  .about__steps.is-visible .about__step {
+    animation: fade-from-up 0.65s ease-out forwards;
+
+    @for $i from 2 through 3 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 0.15}s;
+      }
     }
-
-    &__desc{
-
-        &:not(:last-child) {
-            margin-bottom: u.rem(14);
-        }
-    }
-
-    &__img{
-
-        @include u.breakpointUp(medium) {
-            position: relative;
-
-            &::after,
-            &::before{
-                content: '';
-                position: absolute;
-            }
-            
-            &::after{
-                width: 100%;
-                height: 100%;
-                background: var(--primary-blue);
-                top: u.rem(-20);
-                left: u.rem(-20);
-                z-index: -2;
-
-            }
-
-            &::before{
-                width: calc(100% - 20px);
-                height: calc(100% - 20px);
-                background: var(--white);
-                top: u.rem(-10);
-                left: u.rem(-10);
-                z-index: -1;
-
-            }
-        }
-
-    }
-
-    &__image{
-        height: u.rem(400);
-        width: 100%;
-    }
-
+  }
 }
