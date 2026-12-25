@@ -1,47 +1,164 @@
-@use '../util' as u;
+@use "../util" as u;
 
-.courses{
-    background-color: hsl(from var(--primary-blue) h s l / .5);
-    padding-bottom: u.rem(50);
+.courses {
+  overflow-x: clip; // no widening of page due to glow and shadow
+  padding: u.rem(56) u.rem(20) u.rem(72);
+  background: var(--navy);
+  color: var(--off-white);
 
-    &__header{
-        padding-block: u.rem(50);
-        color: var(--white);
+  &__inner {
+    display: grid;
+    gap: u.rem(72);
+    max-width: u.rem(1100);
+    margin-inline: auto;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-areas:
+      "title"
+      "book"
+      "text";
+    gap: u.rem(40);
+
+    @include u.breakpointUp(large) {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas:
+        ". book"
+        "title book"
+        "text book"
+        ". book";
+      column-gap: u.rem(72);
+      row-gap: u.rem(28);
+    }
+  }
+
+  &__title {
+    grid-area: title;
+    justify-self: start;
+    margin-inline: 0;
+  }
+
+  &__text {
+    grid-area: text;
+  }
+
+  &__kicker {
+    color: var(--accent-yellow);
+  }
+
+  &__name {
+    margin-top: u.rem(6);
+  }
+
+  &__desc {
+    max-width: 42ch;
+    margin-top: u.rem(16);
+    color: var(--muted-ink);
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: u.rem(10);
+    margin-top: u.rem(24);
+    padding: 0;
+    list-style: none;
+  }
+
+  &__fact {
+    padding: u.rem(8) u.rem(14);
+    border: u.rem(1) solid hsl(from var(--accent-yellow) h s l / 0.4);
+    border-radius: u.rem(99);
+  }
+
+  &__btn {
+    display: inline-block;
+    margin-top: u.rem(28);
+    padding: u.rem(14) u.rem(24);
+    border-radius: u.rem(10);
+    background: var(--accent-yellow);
+    color: var(--black);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: u.rem(2) solid var(--off-white);
+      outline-offset: u.rem(3);
+    }
+  }
+
+  &__stage {
+    grid-area: book;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    padding-block: u.rem(16);
+    background: radial-gradient(
+      closest-side,
+      hsl(from var(--accent-yellow) h s l / 0.22),
+      transparent
+    );
+    perspective: u.rem(1400);
+  }
+
+  &__book {
+    --w: #{u.rem(240)};
+    --d: #{u.rem(36)}; // thickness of the book
+
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 720 / 1040;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x, 4deg)) rotateY(var(--tilt-y, 20deg));
+
+    @include u.breakpointUp(large) {
+      --w: #{u.rem(270)};
+      --d: #{u.rem(38)};
     }
 
-    &__boxes{
-        display: flex;
-        gap: u.rem(20);
-        align-items: center;
-        justify-content: center;
-
-        flex-direction: column;
-
-        @include u.breakpointUp(large) {
-            flex-direction: row;
-        }
+    // back cover that casts the shadow
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: hsl(225, 90%, 22%);
+      box-shadow: u.rem(-18) u.rem(20) u.rem(32) hsl(0 0% 0% / 0.65);
+      transform: translateZ(calc(var(--d) / -2));
     }
+  }
 
-    &__box{
-        margin-inline: u.rem(20);
-        border-radius: u.rem(12);
-        overflow: hidden;
-        box-shadow: 2px 2px 8px 3px rgba(0, 0, 0, 0.4),
-                    -2px -2px 10px 3px rgba(255, 255, 255, .8);
-    }
+  &__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 u.rem(4) u.rem(4) 0;
+    transform: translateZ(calc(var(--d) / 2));
+  }
 
-    &__img-wrapper{
-        img{
-            aspect-ratio: 1 / .9;
-            width: 100%;
-        }
-    }
+  &__spine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--d);
+    height: 100%;
+    background: linear-gradient(90deg, hsl(225, 90%, 18%), hsl(225, 90%, 32%));
+    transform: translateX(-50%) rotateY(-90deg);
+  }
+}
 
-    &__text{
-        padding: u.rem(20);
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .courses__book {
+    transition: transform 0.2s ease-out;
+  }
 
-    &__desc{
-        margin-bottom: u.rem(10);
+  .courses__btn {
+    transition: translate 0.25s;
+
+    &:hover {
+      translate: 0 u.rem(-3);
     }
+  }
 }

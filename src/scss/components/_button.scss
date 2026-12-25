@@ -53,41 +53,6 @@
     }
 }
 
-.courses{
-    &__btn{
-        text-transform: uppercase;
-
-        display: flex;
-        align-items: center;
-        gap: u.rem(8);
-
-        padding: u.rem(12) u.rem(24);
-
-        &:hover{
-            color: var(--black);
-
-
-            img{
-                transform: translateX(u.rem(8));
-            }
-
-            span{
-                transform: translateX(u.rem(-8));
-            }
-        }
-
-        img{
-            width: u.rem(24);
-            margin-bottom: u.rem(1);
-        }
-        
-        span,
-        img{
-            transition: .3s ease-in-out;
-        }
-    }
-}
-
 .cta{
     &__btn{
         width: max-content;
