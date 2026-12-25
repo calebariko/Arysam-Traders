@@ -230,22 +230,26 @@
 
 // MAIN CTA
 
-.cta{
-    &__content{
-        text-align: center;
-    }
-
+.cta {
     &__title{
         font-size: u.rem(36);
-        text-transform: capitalize;
-
-        @include u.breakpointUp(medium) {
-            font-size: u.rem(44);
-        }
+        line-height: 1.2;
+        text-wrap: balance;
 
         @include u.breakpointUp(large) {
-            font-size: u.rem(56);
+            font-size: u.rem(52);
         }
+    }
+
+    &__desc{
+        font-size: u.rem(19);
+        line-height: 1.45;
+    }
+
+    &__btn,
+    &__link{
+        font-size: u.rem(18);
+        font-weight: bold;
     }
 }
 

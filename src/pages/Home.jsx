@@ -3,6 +3,7 @@ import Statsection from "../components/Statsection";
 import About from "../components/About";
 import ResourcesPreview from "../components/ResourcesPreview";
 import CoursesPreview from "../components/CoursesPreview";
+import HomeCta from "../components/HomeCta";
 
 function Home() {
   return (
@@ -12,6 +13,7 @@ function Home() {
       <About />
       <ResourcesPreview />
       <CoursesPreview />
+      <HomeCta />
     </>
   );
 }

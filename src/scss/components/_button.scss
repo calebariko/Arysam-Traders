@@ -53,17 +53,6 @@
     }
 }
 
-.cta{
-    &__btn{
-        width: max-content;
-        margin-inline: auto;
-
-        &:hover{
-            color: var(--primary-blue);
-        }
-    }
-}
-
 .packages{
     &__btn{
         background-color: var(--accent-yellow);
