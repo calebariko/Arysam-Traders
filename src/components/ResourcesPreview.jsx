@@ -3,7 +3,14 @@ import { bots, strategies, tools } from "../data/resources";
 import PillStack from "./PillStack";
 import SectionTitle from "./SectionTitle";
 
-const tag = (list, type) => list.map((item) => ({ ...item, type }));
+// builds the link for each pill
+const toSlug = (name) => name.toLowerCase().replaceAll(" ", "-");
+const tag = (list, type) =>
+  list.map((item) => ({
+    ...item,
+    type,
+    to: `/resources#${toSlug(item.name)}`,
+  }));
 const PILLS = [
   ...tag(tools.slice(0, 1), "Tool"),
   ...tag(bots.slice(0, 3), "Bot"),
@@ -33,7 +40,7 @@ function ResourcesPreview() {
           </p>
           <p className="resources__note">Trade responsibly</p>
           <Link to="/resources" className="resources__btn">
-            Get bots &amp; strategies
+            Get free resources
           </Link>
         </div>
 

@@ -12,14 +12,6 @@
     flex: 1;
     min-width: 0;
     height: u.rem(104);
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-
-    &:disabled {
-      cursor: default;
-    }
   }
 
   &__pill {
@@ -34,7 +26,7 @@
     border-radius: u.rem(999);
     background: var(--navy);
     color: var(--off-white);
-    text-align: left;
+    text-decoration: none;
     box-shadow: 0 u.rem(10) u.rem(20) hsl(0 0% 0% / 0.45);
     opacity: 0;
     translate: 0 u.rem(48);
@@ -42,9 +34,8 @@
 
     &[data-state="0"] {
       z-index: 3;
-      border-color: var(--accent-yellow);
-      background: var(--accent-yellow);
-      color: var(--black);
+      border: u.rem(2) solid var(--accent-yellow);
+      background: color-mix(in srgb, var(--off-white) 12%, var(--navy));
       opacity: 1;
       translate: 0 0;
       scale: 1;
@@ -75,7 +66,7 @@
     flex-shrink: 0;
     padding: u.rem(6) u.rem(12);
     border-radius: u.rem(999);
-    background: var(--navy);
+    border: u.rem(1) solid var(--accent-yellow);
     color: var(--accent-yellow);
   }
 
@@ -98,7 +89,16 @@
     cursor: pointer;
   }
 
-  &__deck,
+  &__list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__pill,
   &__control {
     &:focus-visible {
       outline: u.rem(2) solid var(--off-white);
@@ -119,4 +119,29 @@
 // Only the front pill (and the one leaving) shows its label
 .pill-stack__pill:not([data-state="0"], [data-state="leaving"]) > * {
   opacity: 0;
+}
+
+// Reduced motion: three readable pills in a column
+.pill-stack--static {
+  .pill-stack__deck {
+    display: grid;
+    gap: u.rem(8);
+    height: auto;
+  }
+
+  .pill-stack__pill {
+    display: none;
+  }
+
+  .pill-stack__pill:is([data-state="0"], [data-state="1"], [data-state="2"]) {
+    display: flex;
+    position: static;
+    opacity: 1;
+    translate: none;
+    scale: none;
+
+    > * {
+      opacity: 1;
+    }
+  }
 }
