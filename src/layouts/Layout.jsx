@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router"
 import Navbar from "../components/Navbar"
+import Footer from "../components/Footer";
 
 function Layout() {
   const location = useLocation();
@@ -23,6 +24,7 @@ function Layout() {
       <main>
         <Outlet />
       </main>
+      <Footer />
     </>
   )
 }

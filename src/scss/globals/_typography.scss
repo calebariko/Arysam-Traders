@@ -332,27 +332,12 @@
 
 // FOOTER
 
-.footer{
-
-    &__disclaimer-content{
+.footer {
+    &__disclaimer {
         font-size: u.rem(14);
-        line-height: 1.1;
-        text-align: center;
-
-        @include u.breakpointUp(large) {
-            width: 120ch;
-            margin-inline: auto;
-        }
+        line-height: 1.6;
     }
-
-    &__contact{
+    &__contact {
         font-size: u.rem(24);
-        text-align: center;
-        text-transform: capitalize;
-
-    }
-
-    &__copyright{
-        text-align: center;
     }
 }
