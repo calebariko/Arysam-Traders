@@ -30,18 +30,6 @@
     }
 }
 
-.resources{
-    &__btn{
-        background: none;
-        color: var(--primary-blue);
-
-        &:hover{
-            color: var(--copy-blue);
-            background: var(--accent-yellow);
-        }
-    }
-}
-
 .bots{
     &__btn{
         padding: u.rem(4) u.rem(8);

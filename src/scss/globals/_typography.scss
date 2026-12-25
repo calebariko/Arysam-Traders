@@ -102,44 +102,52 @@
 
 // RESOURCES
 
-.resources{
-    &__kicker{
-        font-size: u.rem(14);
-        text-transform: uppercase;
-        letter-spacing: u.rem(2);
-    }
-
-    &__header{
-        font-size: u.rem(36);
-
-        @include u.breakpointUp(medium) {
-            font-size: u.rem(44);
-        }
-
+.resources {
+    &__title{
+        font-size: u.rem(40);
+        line-height: 1.3;
+ 
         @include u.breakpointUp(large) {
-            font-size: u.rem(56);
+            font-size: u.rem(52);
         }
     }
-
-    &__btn{
-        font-size: u.rem(18);
-        text-transform: capitalize;
-        font-weight: bold;
-        letter-spacing: u.rem(1);
-
-        @include u.breakpointUp(medium) {
-            font-size: u.rem(22);
-        }
-    }
-
-    &__desc{
-        font-size: u.rem(16);
+ 
+    &__lead{
+        font-size: u.rem(22);
         line-height: 1.4;
-
-        @include u.breakpointUp(medium) {
-            font-size: u.rem(18);
-            width: 60ch;
-        }
+    }
+ 
+    &__desc,
+    &__note{
+        font-size: u.rem(17);
+    }
+ 
+    &__btn,
+    &__vault-head{
+        font-size: u.rem(18);
+        font-weight: bold;
+    }
+ 
+    &__total{
+        font-size: u.rem(72);
+        font-weight: bold;
+    }
+ 
+    &__count{
+        font-size: u.rem(15);
+    }
+}
+ 
+.pill-stack{
+    &__name{
+        font-size: u.rem(16);
+        font-weight: bold;
+    }
+ 
+    &__tag{
+        font-size: u.rem(12);
+        font-weight: bold;
+        text-transform: uppercase;
     }
 }
 
