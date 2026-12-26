@@ -125,16 +125,20 @@
     color: var(--off-white);
     text-align: center;
     text-decoration: none;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 
-    &:hover{
+    &:hover, &:focus-visible{
         background-color: var(--accent-yellow);
         color: var(--black);
-        transition: .2s ease-in-out;
     }
 
     &--solid {
       background: var(--accent-yellow);
       color: var(--black);
+
+      &:hover, &:focus-visible {
+        background: color-mix(in srgb, var(--accent-yellow) 70%, var(--off-white));
+      }
     }
   }
 
