@@ -1,10 +1,9 @@
 import { Link } from "react-router";
-import { bots, strategies, tools } from "../data/resources";
+import { bots, strategies, tools, toSlug } from "../data/resources";
 import PillStack from "./PillStack";
 import SectionTitle from "./SectionTitle";
 
 // builds the link for each pill
-const toSlug = (name) => name.toLowerCase().replaceAll(" ", "-");
 const tag = (list, type) =>
   list.map((item) => ({
     ...item,

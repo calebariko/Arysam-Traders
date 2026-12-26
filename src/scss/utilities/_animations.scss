@@ -63,3 +63,17 @@
         translate: 0 u.rem(-10);
     }
 }
+
+@keyframes slide-from-right {
+    from {
+        opacity: 0;
+        transform: translateX(u.rem(48));
+    }
+}
+
+@keyframes slide-from-left {
+    from {
+        opacity: 0;
+        transform: translateX(u.rem(-48));
+    }
+}

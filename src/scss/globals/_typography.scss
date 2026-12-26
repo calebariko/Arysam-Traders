@@ -151,6 +151,57 @@
     }
 }
 
+// RESOURCES PAGE
+
+.library {
+  &__title {
+    font-size: u.rem(40);
+    line-height: 1.3;
+
+    @include u.breakpointUp(large) {
+      font-size: u.rem(52);
+    }
+  }
+
+  &__lead {
+    font-size: u.rem(18);
+    text-wrap: balance;
+  }
+
+  &__tab {
+    font-size: u.rem(17);
+    font-weight: bold;
+  }
+
+  &__count,
+  &__tag {
+    font-size: u.rem(12);
+    font-weight: bold;
+  }
+
+  &__tag {
+    letter-spacing: u.rem(1.2);
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: u.rem(18);
+    line-height: 1.3;
+
+    @include u.breakpoint(medium) {
+      font-size: u.rem(16);
+    }
+  }
+
+  &__heading {
+    font-size: u.rem(26);
+  }
+
+  &__btn {
+    font-weight: bold;
+  }
+}
+
 // BOTS
 
 .bots{
