@@ -1,45 +1,30 @@
-# **ARYSAM TRADERS Website**  
+# Arysam Traders
 
-## **Project Description**  
-This is a modern, responsive website developed for Arysam Traders, showcasing their services and providing downloadable resources including PDF files for various strategies and xml files for bots. The website is designed for ease of navigation and user engagement, with clean layouts and interactive features.
+Website for Arysam Traders: free Deriv bots, strategies and tools, and an online trading course.
 
----
+Built with React, Vite, React Router and SCSS. Hosted on Netlify.
 
-## **Features**  
-- Service page showing the types of services that we offer.  
-- File download functionality for PDFs and xml files.  
-- Optimized for fast performance and SEO. 
-- Fully responsive design for desktop, tablet, and mobile devices.  
+## Run it locally
 
----
-
-## **Technologies**  
-- **HTML5**: Structure and main content.  
-- **SCSS**: Styles and layout customization.  
-- **JavaScript**: Interactivity and dynamic functionality for the navigation and download functionality.  
-- **Netlify**: Hosting and deployment.  
-
----
-
-## **Folder Structure**  
 ```
-/images       # Images, PDFs, and other resources
-/dist          # Compiled CSS stylesheets
-/js           # JavaScript files
-/scss         # SCSS source files
-/pages        # HTML pages for resources and courses
-index.html    # Main HTML file
-README.md     # Project documentation
+npm install
+npm run dev
 ```
 
----
+`npm run build` creates the production files in `dist/`.
 
-## **Contact Information**  
-For questions or support, please contact:  
-**Caleb**  
-**Email**: calebouma202@gmail.com 
+## Folders
 
-## LICENSE
+| Path | Holds |
+| --- | --- |
+| `src/pages`, `src/components`, `src/layouts` | Pages and building blocks |
+| `src/data` | Text, prices, links and file IDs (edit these to update the site) |
+| `src/scss` | Styles (7-1 structure) |
+| `public/images`, `public/tools` | Images and the two trading tools |
+| `outdated` | The old static site, for reference only |
 
-All rights reserved. Unauthorized use, distribution, or reproduction of this code is strictly prohibited.
+## Contact
 
+Caleb: calebouma202@gmail.com
+
+All rights reserved. Unauthorised use or reproduction of this code is prohibited.
