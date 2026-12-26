@@ -6,8 +6,23 @@
   NODE_VERSION = "24"
 
 [[redirects]]
-  from = "/pages/*"
-  to = "/:splat"
+  from = "/pages/courses.html"
+  to = "/courses"
+  status = 301
+
+[[redirects]]
+  from = "/pages/courses"
+  to = "/courses"
+  status = 301
+
+[[redirects]]
+  from = "/pages/resources.html"
+  to = "/resources"
+  status = 301
+
+[[redirects]]
+  from = "/pages/resources"
+  to = "/resources"
   status = 301
   
 [[redirects]]

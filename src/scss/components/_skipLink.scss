@@ -1,0 +1,26 @@
+@use "../util" as u;
+
+// off screen until a keyboard user tabs to it
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: u.rem(12);
+  left: u.rem(12);
+  padding: u.rem(12) u.rem(18);
+  border-radius: u.rem(8);
+  background: var(--accent-yellow);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    outline: u.rem(2) solid var(--off-white);
+    outline-offset: u.rem(2);
+    transform: translateY(0);
+  }
+}
+
+main:focus {
+  outline: none;
+}
