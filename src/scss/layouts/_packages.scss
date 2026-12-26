@@ -2,7 +2,7 @@
 
 .packages {
   margin-top: u.rem(72);
-  scroll-margin-top: u.rem(88); // clears the sticky header
+  scroll-margin-top: u.rem(16);
 
   &__grid {
     display: grid;
