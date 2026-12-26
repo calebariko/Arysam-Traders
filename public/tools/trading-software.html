@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- (Deriv login is the only way in) -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ARYSAM TRADING SOFTWARE</title>
@@ -28,7 +29,7 @@ details summary{padding:4px 0;font-size:18px}
 <div class="card">
   <div class="center" style="font-size:20px;font-weight:700;letter-spacing:.5px;margin-bottom:10px">ARYSAM TRADING SOFTWARE</div>
   <div class="row"><span id="acct" class="mu">Not connected</span><span id="status"><b class="dn">Inactive</b></span></div>
-  <div class="center" style="margin-top:10px"><button class="sec" id="login" style="padding:10px 20px">Log in with Deriv</button></div>
+  <div class="center" style="margin-top:10px"><button id="login" style="padding:10px 20px">Log in with Deriv</button></div>
   <div id="acctRow" style="display:none"><label>Account<select id="acctSel"></select></label></div>
   <label style="margin-top:12px">Strategy<select id="strat">
     <option value="under">ARYSAM: Under 8 / Under 5</option>
@@ -42,9 +43,6 @@ details summary{padding:4px 0;font-size:18px}
 
 <div class="card"><details id="set"><summary>Settings</summary>
   <div class="mu" id="note" style="margin-top:8px"></div>
-  <div class="mu" id="redir" style="margin-top:8px;word-break:break-all"></div>
-  <label>API token (optional if you use Log in with Deriv)<input id="token" type="password" autocomplete="off" placeholder="Paste token"></label>
-  <label>App ID<input id="app_id"></label>
   <label>Market<select id="symbol">
     <option value="R_10">Volatility 10 Index</option><option value="R_25">Volatility 25 Index</option>
     <option value="R_50">Volatility 50 Index</option><option value="R_75">Volatility 75 Index</option>
@@ -70,29 +68,30 @@ details summary{padding:4px 0;font-size:18px}
 <script>
 const $=id=>document.getElementById(id);
 const ST={under:{t:'DIGITUNDER',d:8,ld:5,w:'Under'},over:{t:'DIGITOVER',d:1,ld:4,w:'Over'}};
-const DEF_APP='35fDlHu3POY7c2MHprT3Y',DEF_TOKEN='';
-let cfg={fast:false,app_id:DEF_APP,token:DEF_TOKEN,strat:'under',under:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''},over:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''}};
+// the Deriv app this tool logs in through
+const APP_ID='35fDlHu3POY7c2MHprT3Y';
+let cfg={fast:false,strat:'under',under:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''},over:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''}};
 try{const o=JSON.parse(localStorage.getItem('dp2')||'{}');
   for(const k in o){if(k==='under'||k==='over')Object.assign(cfg[k],o[k]);else cfg[k]=o[k]}}catch(e){}
-cfg.token=DEF_TOKEN;
-if(!cfg.fastv2){cfg.fast=false;cfg.fastv2=1}if(!cfg.app_id||cfg.app_id==='1089')cfg.app_id=DEF_APP;
+delete cfg.token;delete cfg.app_id; // left over from older saved settings
+if(!cfg.fastv2){cfg.fast=false;cfg.fastv2=1}
 const S=()=>cfg[cfg.strat];
-function persist(){try{localStorage.setItem('dp2',JSON.stringify({...cfg,token:undefined}))}catch(e){}}
+function persist(){try{localStorage.setItem('dp2',JSON.stringify(cfg))}catch(e){}}
 persist();
 function lab(){$('slLabel').firstChild.nodeValue=$('lossType').value==='sl'?'Stop loss (stop when total loss reaches this)':'Max consecutive losses (stop after this many in a row)'}
 $('lossType').onchange=lab;
 function toForm(){
-  $('fast').checked=!!cfg.fast;$('strat').value=cfg.strat;$('app_id').value=cfg.app_id;$('token').value=cfg.token;
+  $('fast').checked=!!cfg.fast;$('strat').value=cfg.strat;
   ['amount','mart','tp','symbol','lossType','sl'].forEach(k=>$(k).value=S()[k]);lab();
   const s=ST[cfg.strat];
   $('note').textContent='1 tick. Trades '+s.w+' '+s.d+'. After a loss: stake x multiplier and '+s.w+' '+s.ld+', until a win. Stops at target profit.';
 }
 function fromForm(){
-  cfg.fast=$('fast').checked;cfg.app_id=$('app_id').value.trim();cfg.token=$('token').value.trim();
+  cfg.fast=$('fast').checked;
   const o=S();o.amount=+$('amount').value;o.mart=+$('mart').value;o.tp=+$('tp').value;o.symbol=$('symbol').value;o.lossType=$('lossType').value;o.sl=$('sl').value===''?'':+$('sl').value;persist();
 }
 toForm();
-$('save').onclick=()=>{fromForm();$('set').open=false;msg('Settings saved');accts=null;if(authTok||cfg.token.startsWith('pat_'))getAccts(true).catch(()=>{})};
+$('save').onclick=()=>{fromForm();$('set').open=false;msg('Settings saved');accts=null;if(authTok)getAccts(true).catch(()=>{})};
 $('strat').onchange=()=>{fromForm();cfg.strat=$('strat').value;persist();toForm();reset()};
 
 let authTok=null,isReal=false,ws,running=false,wsReady=false,st,cur='USD';
@@ -111,14 +110,14 @@ function setRun(v){running=v;$('go').textContent=v?'Stop':'Start';$('go').classN
 $('go').onclick=()=>{
   if(running){setRun(false);msg('Stopped');return}
   fromForm();const o=S();
-  if(!cfg.token&&!authTok){msg('Tap Log in with Deriv, or paste an API token in Settings');return}
+  if(!authTok){msg('Log in with Deriv first');return}
   if(!(o.amount>0)||!(o.mart>=1)||!(o.tp>0)){$('set').open=true;msg('Check stake, multiplier and target profit');return}
   if(o.sl!==''&&!(o.sl>0)){$('set').open=true;msg('Loss limit must be above 0, or leave it empty');return}
   reset();setRun(true);msg('');connect()};
 
 const aid=a=>a.account_id||a.loginid||a.id;
 const isV=a=>a.account_type==='demo'||a.is_virtual==1||/^(DOT|VRT)/.test(aid(a)||'');
-const HDR=()=>({Authorization:'Bearer '+(authTok||cfg.token),'Deriv-App-ID':cfg.app_id});
+const HDR=()=>({Authorization:'Bearer '+authTok,'Deriv-App-ID':APP_ID});
 const AB='https://api.derivws.com/trading/v1/options/accounts';
 let accts=null;
 async function getAccts(force){
@@ -161,10 +160,8 @@ function onMsg(ev){
       if(/validation/i.test(d.error.message)&&st.v<3&&!isReal){st.v++;if(running)trade()}
       else if(/rate|limit|too many|busy/i.test(d.error.message)){if(running)setTimeout(trade,1200)}
       else{setRun(false);msg('Trade rejected: '+em)}}
-    else if(d.msg_type==='authorize')setRun(false);
     return}
-  if(d.msg_type==='authorize'){const a=d.authorize;ready(a.loginid,a.is_virtual,a.balance,a.currency)}
-  else if(d.msg_type==='balance'){$('bal').textContent=d.balance.balance+' '+d.balance.currency}
+  if(d.msg_type==='balance'){$('bal').textContent=d.balance.balance+' '+d.balance.currency}
   else if(d.msg_type==='tick'){st.tick=d.tick.epoch;if(cfg.fast)setTimeout(trade,150)}
   else if(d.msg_type==='buy'){st.busy=false;st.open.add(d.buy.contract_id);if(/validation/i.test($('msg').textContent))msg('');if(cfg.pv!==st.v){cfg.pv=st.v;persist()}}
   else if(d.msg_type==='proposal_open_contract'){
@@ -175,10 +172,9 @@ async function connect(){
   if(ws&&ws.readyState===1&&wsReady){if(isReal&&!realAllowed())return;subTicks();trade();return}
   wsReady=false;msg('Connecting...');
   try{
-    let url='wss://ws.derivws.com/websockets/v3?app_id='+encodeURIComponent(cfg.app_id),info=null;
-    if(authTok||cfg.token.startsWith('pat_')){info=await newAuth();url=info.url}
-    ws=new WebSocket(url);
-    ws.onopen=()=>{msg('');if(info)ready(info.id,info.virtual,info.bal,info.cur);else send({authorize:cfg.token})};
+    const info=await newAuth();
+    ws=new WebSocket(info.url);
+    ws.onopen=()=>{msg('');ready(info.id,info.virtual,info.bal,info.cur)};
     ws.onerror=()=>{msg('Connection error');setRun(false)};
     ws.onclose=()=>{wsReady=false;if(running){msg('Disconnected');setRun(false)}};
     ws.onmessage=onMsg;
@@ -214,19 +210,19 @@ function settle(c){
 
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const REDIR=location.origin+location.pathname;
-$('redir').textContent='Redirect URL to register on Deriv: '+REDIR;
 try{const t=JSON.parse(sessionStorage.getItem('dpAuth')||'null');if(t&&t.exp>Date.now())authTok=t.tok}catch(e){}
-function loginUI(){$('login').textContent=authTok?'Log out of Deriv':'Log in with Deriv'}
+// blue while logging in is the next step, quiet once logged in
+function loginUI(){$('login').textContent=authTok?'Log out of Deriv':'Log in with Deriv';$('login').className=authTok?'sec':''}
 loginUI();
 $('login').onclick=async()=>{
   if(running)return;
   if(authTok){authTok=null;accts=null;$('acctRow').style.display='none';wsReady=false;if(ws){try{ws.close()}catch(e){}}try{sessionStorage.removeItem('dpAuth')}catch(e){}loginUI();msg('Logged out');return}
-  if(!/^https?:$/.test(location.protocol)){msg('Log in with Deriv only works from your hosted web address (Netlify). Use your API token for now.');return}
+  if(!/^https?:$/.test(location.protocol)){msg('Log in with Deriv only works on the Arysam Traders website.');return}
   try{
     const v=b64(crypto.getRandomValues(new Uint8Array(48))),sx=b64(crypto.getRandomValues(new Uint8Array(16)));
     const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
     sessionStorage.setItem('dpPkce',JSON.stringify({v,s:sx}));
-    location.href='https://auth.deriv.com/oauth2/auth?'+new URLSearchParams({response_type:'code',client_id:cfg.app_id,redirect_uri:REDIR,scope:'trade',state:sx,code_challenge:ch,code_challenge_method:'S256'});
+    location.href='https://auth.deriv.com/oauth2/auth?'+new URLSearchParams({response_type:'code',client_id:APP_ID,redirect_uri:REDIR,scope:'trade',state:sx,code_challenge:ch,code_challenge_method:'S256'});
   }catch(e){msg('Login unavailable: '+e.message)}
 };
 (async()=>{
@@ -235,7 +231,7 @@ $('login').onclick=async()=>{
     const p=JSON.parse(sessionStorage.getItem('dpPkce')||'null');
     if(!p||p.s!==q.get('state'))throw new Error('state mismatch');
     const r=await fetch('https://auth.deriv.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams({grant_type:'authorization_code',client_id:cfg.app_id,code,code_verifier:p.v,redirect_uri:REDIR})});
+      body:new URLSearchParams({grant_type:'authorization_code',client_id:APP_ID,code,code_verifier:p.v,redirect_uri:REDIR})});
     const j=await r.json();if(!r.ok||!j.access_token)throw new Error(JSON.stringify(j).slice(0,160));
     authTok=j.access_token;
     sessionStorage.setItem('dpAuth',JSON.stringify({tok:authTok,exp:Date.now()+(j.expires_in||3600)*1000-60000}));
@@ -244,5 +240,5 @@ $('login').onclick=async()=>{
   history.replaceState(null,'',location.pathname);loginUI();
 })();
 $('acctSel').onchange=()=>{wsReady=false;if(ws){try{ws.close()}catch(e){}}$('acct').textContent='Not connected';$('bal').textContent='-'};
-if(authTok||cfg.token.startsWith('pat_'))getAccts().catch(()=>{});
+if(authTok)getAccts().catch(()=>{});
 </script></body></html>

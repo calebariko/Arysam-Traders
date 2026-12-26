@@ -94,7 +94,7 @@ button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;fo
 <div class="note">Every market uses its latest 1000 ticks, rolling live. The list keeps a fixed order and never re-sorts. Tap a row for every digit’s share. These numbers describe the past; each new tick is independent.</div>
 
 <script>
-const ENDPOINTS = ["wss://api.derivws.com/trading/v1/options/ws/public"];
+const ENDPOINT = "wss://api.derivws.com/trading/v1/options/ws/public";
 const SYMS = [
   ["R_10","Vol 10","Volatility 10"],["R_25","Vol 25","Volatility 25"],["R_50","Vol 50","Volatility 50"],["R_75","Vol 75","Volatility 75"],["R_100","Vol 100","Volatility 100"],
   ["1HZ10V","Vol 10 (1s)","Volatility 10 (1s)"],["1HZ15V","Vol 15 (1s)","Volatility 15 (1s)"],["1HZ25V","Vol 25 (1s)","Volatility 25 (1s)"],["1HZ30V","Vol 30 (1s)","Volatility 30 (1s)"],
@@ -108,7 +108,7 @@ const STRATS = {
 };
 const $ = id => document.getElementById(id);
 const data = {};
-let ws, epIdx = 0, wd, retry = 0, tmr = null;
+let ws, wd, retry = 0, tmr = null;
 
 function lastDigit(q, p){ const s = Number(q).toFixed(p); return +s[s.length - 1]; }
 const rng = a => a[0] + "-" + a[a.length - 1];
@@ -223,11 +223,10 @@ function connect(){
   if (ws) { ws.onclose = null; ws.close(); }
   clearTimeout(wd);
   Object.keys(data).forEach(k => delete data[k]);
-  const url = ENDPOINTS[epIdx % ENDPOINTS.length], host = url.split("/")[2];
   let got = false;
-  setStatus("Connecting to " + host, false);
-  wd = setTimeout(() => { if (!got) { epIdx++; setStatus("No data, trying another server", false); setTimeout(connect, 600); } }, 9000);
-  ws = new WebSocket(url);
+  setStatus("Connecting", false);
+  wd = setTimeout(() => { if (!got) { setStatus("No data, retrying", false); setTimeout(connect, 600); } }, 9000);
+  ws = new WebSocket(ENDPOINT);
   ws.onopen = () => { retry = 0; SYMS.forEach(([s], i) => setTimeout(() => {
     if (ws.readyState === 1) ws.send(JSON.stringify({ ticks_history: s, count: N, end: "latest", style: "ticks", subscribe: 1 }));
   }, i * 120)); };
@@ -254,8 +253,7 @@ function connect(){
   };
   ws.onclose = () => {
     clearTimeout(wd);
-    if (!got) epIdx++;
-    setStatus(got ? "Reconnecting" : "Could not connect, trying another server", false);
+    setStatus(got ? "Reconnecting" : "Could not connect, retrying", false);
     setTimeout(connect, Math.min(1000 * 2 ** retry++, 8000));
   };
   ws.onerror = () => ws.close();
