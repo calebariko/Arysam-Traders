@@ -1,146 +1,137 @@
-@use '../util' as u;
+@use "../util" as u;
 
-.course{
-    padding-block: u.rem(50);
+.course {
+  padding: u.rem(48) max(#{u.rem(20)}, (100% - #{u.rem(1000)}) / 2) u.rem(72);
+  overflow-x: clip; // glow and shadow do not widen the page
+  background: var(--navy);
+  color: var(--off-white);
 
-    animation: fade-from-up 1s;
+  a:focus-visible {
+    outline: u.rem(2) solid var(--off-white);
+    outline-offset: u.rem(3);
+  }
+
+  &__header {
+    text-align: center;
+  }
+
+  &__lead {
+    max-width: 46ch;
+    margin: u.rem(24) auto 0;
+    color: var(--muted-ink);
+  }
+
+  &__hero {
+    display: grid;
+    grid-template-areas:
+      "book"
+      "text";
+    gap: u.rem(32);
+    margin-top: u.rem(32);
+
+    @include u.breakpointUp(large) {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "book text";
+      align-items: center;
+      gap: u.rem(64);
+    }
+  }
+
+  &__intro {
+    grid-area: text;
+  }
+
+  &__name {
+    margin-top: u.rem(8);
+  }
+
+  &__cta {
+    display: inline-block;
+    margin-top: u.rem(28);
+    padding: u.rem(14) u.rem(24);
+    border-radius: u.rem(10);
+    background: var(--accent-yellow);
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  &__learn {
+    margin-top: u.rem(72);
+  }
+
+  &__lessons {
+    display: grid;
+    gap: u.rem(20) u.rem(48);
+    margin-top: u.rem(36);
+    counter-reset: lesson;
 
     @include u.breakpointUp(medium) {
-        padding: u.rem(50);
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
     }
+  }
 
-    &__content{
-        display: grid;
-        gap: u.rem(20);
-        
+  &__lesson {
+    display: grid;
+    grid-template-columns: u.rem(48) 1fr;
+    align-items: center;
+    gap: u.rem(12);
+    padding-top: u.rem(16);
+    border-top: u.rem(1) solid hsl(from var(--accent-yellow) h s l / 0.35);
+    counter-increment: lesson;
 
-        @include u.breakpointUp(medium) {
-            grid-template-columns: 1fr 1fr;
-        }
+    &::before {
+      content: counter(lesson, decimal-leading-zero);
+      color: var(--accent-yellow);
     }
+  }
 
-    &__text,
-    &__info{
-        padding: u.rem(10);
+  &__bonus {
+    margin-top: u.rem(36);
+    padding: u.rem(20);
+    border: u.rem(1) solid hsl(from var(--accent-yellow) h s l / 0.55);
+    border-radius: u.rem(14);
+  }
+
+  &__bonus-title {
+    color: var(--accent-yellow);
+  }
+
+  &__bonus-list {
+    display: flex;
+    flex-direction: column;
+    gap: u.rem(12) u.rem(32);
+    margin-top: u.rem(14);
+
+    @include u.breakpointUp(medium) {
+      flex-direction: row;
+      flex-wrap: wrap;
     }
+  }
 
-    &__text{
-        @include u.breakpointUp(medium) {
-            padding: u.rem(30) u.rem(25);
-            box-shadow: none;
-        }
+  &__bonus-item::before {
+    content: "+ ";
+    color: var(--accent-yellow);
+    font-weight: bold;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course__cta {
+    transition: translate 0.25s;
+
+    &:hover {
+      translate: 0 u.rem(-3);
     }
-    
-    &__info{
-        @include u.breakpointUp(medium) {
-            padding: 0;
-        } 
+  }
+
+  .course__lesson {
+    opacity: 0;
+
+    &.is-visible {
+      opacity: 1;
+      animation: fade-from-up 0.65s ease-out var(--delay) backwards;
     }
-
-    &__header{
-        color: var(--primary-blue);
-        margin-bottom: u.rem(8);
-        pointer-events: none;
-
-        @include u.breakpointUp(medium) {
-            border: 2px solid;
-            padding: u.rem(20);
-            margin-bottom: u.rem(12);
-        }
-    }
-
-    &__type{
-        background-color: var(--black);
-        color: var(--white);
-        padding: u.rem(4) u.rem(32) u.rem(4) u.rem(4);
-        border-radius: 0 u.rem(50) u.rem(50) 0;
-        width: max-content;
-        margin-bottom: u.rem(10);
-        pointer-events: none;
-
-        @include u.breakpointUp(medium) {
-            margin-bottom: u.rem(28);
-        }
-    }
-
-    
-
-    &__content-header,
-    &__bonus-header{
-        padding-inline: u.rem(32);
-        margin-bottom: u.rem(8);
-    }
-
-    &__content-header{
-        @include u.breakpointUp(medium) {
-            background-color: var(--primary-blue);
-            padding-block: u.rem(14);
-            color: var(--white);
-            margin-bottom: u.rem(32);
-        }
-    }
-
-    &__bonus-header{
-        background: var(--primary-blue);
-        width: max-content;
-        padding: u.rem(4) u.rem(32) u.rem(4) u.rem(6);
-        margin-left: u.rem(32);
-        color: var(--white);
-        border-top-right-radius: u.rem(50);
-        border-bottom-right-radius: u.rem(50);
-
-        @include u.breakpointUp(medium) {
-            margin-block: u.rem(28);
-            border-top-left-radius: u.rem(12);
-            border-bottom-left-radius: u.rem(12);
-        }
-    }
-
-    &__content-list{
-        display: grid;
-        gap: u.rem(6);
-        margin-bottom: u.rem(20);
-        padding-left: u.rem(20);
-
-        @include u.breakpointUp(medium) {
-            gap: u.rem(12);
-        }
-    }
-
-    &__content-list-item{
-        gap: u.rem(14);
-
-        @include u.breakpointUp(medium) {
-            background-color: var(--primary-blue);
-            border-radius: u.rem(6);
-            box-shadow: 1px 1px 7px 2px hsl(from var(--copy-blue) h s l / .15);
-            transition: .3s ease-in-out;
-            cursor: default;
-
-            &:hover{
-                transform: translateX(u.rem(8));
-            }
-
-        }
-        margin-right: u.rem(32);
-
-        img{
-            width: u.rem(20);
-
-            @include u.breakpointUp(medium) {
-                width: u.rem(28);
-                padding-left: u.rem(12);
-            }
-        }
-    }
-
-    &__content-subject{
-        @include u.breakpointUp(medium) {
-            padding-block: u.rem(8);
-            padding-left: u.rem(8);
-            background-color: var(--white);
-            width: 100%;
-            border-radius: u.rem(4);
-        }
-    }
+  }
 }

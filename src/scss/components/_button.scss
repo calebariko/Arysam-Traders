@@ -52,27 +52,3 @@
         }
     }
 }
-
-.packages{
-    &__btn{
-        background-color: var(--accent-yellow);
-        border: 3px solid var(--accent-yellow);
-
-        flex-basis: 50%;
-
-        text-align: center;
-        text-transform: uppercase;
-        font-weight: bold;
-        color: var(--primary-blue);
-
-        transition: .3s ease-in-out;
-        cursor: pointer;
-        
-        &:hover{
-            background: transparent;
-            color: var(--white);
-            border-bottom-right-radius: u.rem(12);
-        }
-
-    }
-}
