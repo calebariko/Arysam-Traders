@@ -1,0 +1,106 @@
+@use "../util" as u;
+
+.packages {
+  margin-top: u.rem(72);
+  scroll-margin-top: u.rem(16);
+
+  &__grid {
+    display: grid;
+    gap: u.rem(16);
+    max-width: u.rem(420);
+    margin: u.rem(36) auto 0;
+
+    @include u.breakpointUp(medium) {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: none;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    padding: u.rem(24) u.rem(20);
+    border: u.rem(1) solid hsl(from var(--off-white) h s l / 0.14);
+    border-radius: u.rem(16);
+    background: hsl(from var(--off-white) h s l / 0.04);
+    text-align: center;
+  }
+
+  &__price {
+    margin-top: u.rem(12);
+    color: var(--accent-yellow);
+  }
+
+  &__items {
+    margin-block: u.rem(20) u.rem(24);
+    text-align: left;
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: u.rem(2) u.rem(10);
+    padding-block: u.rem(10);
+    border-top: u.rem(1) solid hsl(from var(--off-white) h s l / 0.1);
+
+    &::before {
+      content: "✓";
+      content: "✓" / ""; // screen readers skip the mark
+      width: u.rem(16);
+      color: var(--accent-yellow);
+      font-weight: bold;
+    }
+
+    &--off {
+      color: hsl(from var(--muted-ink) h s l / 0.75);
+
+      &::before {
+        content: "–";
+        content: "–" / "";
+        color: inherit;
+      }
+    }
+  }
+
+  &__off {
+    margin-left: auto;
+  }
+
+  &__btn {
+    margin-top: auto;
+    padding: u.rem(12);
+    border: u.rem(1) solid hsl(from var(--accent-yellow) h s l / 0.55);
+    border-radius: u.rem(10);
+    color: var(--off-white);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--accent-yellow);
+      color: var(--black);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .packages__card {
+    opacity: 0;
+    transition: translate 0.25s;
+
+    &.is-visible {
+      opacity: 1;
+      animation: fade-from-up 0.65s ease-out var(--delay) backwards;
+    }
+
+    &:hover {
+      translate: 0 u.rem(-3);
+    }
+  }
+
+  .packages__btn {
+    transition:
+      background-color 0.2s ease-in-out,
+      color 0.2s ease-in-out;
+  }
+}

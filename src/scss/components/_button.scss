@@ -1,0 +1,54 @@
+@use '../util' as u;
+
+.button{
+    border: 2px solid var(--accent-yellow);
+    border-radius: u.rem(8);
+    padding: u.rem(16) u.rem(32);
+
+    background: var(--accent-yellow);
+    color: var(--black);
+
+
+    cursor: pointer;
+    transition: all .4s ease-in-out;
+    
+    &:hover{
+        background: transparent;
+        color: var(--white);
+        transform: translateY(u.rem(-6));
+    }
+
+    &--transparent{
+        background: transparent;
+        color: var(--white);
+        letter-spacing: u.rem(1);
+
+        &:hover{
+            color: var(--black);
+            background: var(--accent-yellow);
+        }
+    }
+}
+
+.bots{
+    &__btn{
+        padding: u.rem(4) u.rem(8);
+        color: var(--primary-blue);
+        border-radius: u.rem(4);
+
+        &:hover{
+            transform: initial;
+            background: var(--accent-yellow);
+        }
+
+        @include u.breakpointUp(medium){
+            padding: u.rem(8) u.rem(12);
+            border-radius: u.rem(8);
+        }
+
+        &.clicked{
+            background: var(--whatsapp-green);
+            border: 2px solid var(--whatsapp-green);
+        }
+    }
+}

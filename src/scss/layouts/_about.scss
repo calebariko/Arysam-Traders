@@ -1,0 +1,101 @@
+@use "../util" as u;
+
+// Layout and colour only: type sizes live in globals/_typography.scss
+.about {
+  padding: u.rem(56) u.rem(20);
+  background: var(--navy);
+  color: var(--off-white);
+
+  &__inner {
+    display: grid;
+    gap: u.rem(40);
+    max-width: u.rem(1100);
+    margin-inline: auto;
+
+    @include u.breakpointUp(large) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: u.rem(72);
+    }
+  }
+
+  &__title {
+    margin-inline: 0;
+  }
+
+  &__lead {
+    margin-top: u.rem(28);
+  }
+
+  &__focus {
+    margin-top: u.rem(24);
+    padding-left: u.rem(16);
+    border-left: u.rem(4) solid var(--accent-yellow);
+  }
+
+  &__steps {
+    counter-reset: step;
+  }
+
+  &__step {
+    position: relative;
+    padding: 0 0 u.rem(32) u.rem(60);
+    counter-increment: step;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    // numbered circle
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: u.rem(40);
+      height: u.rem(40);
+      border: u.rem(2) solid var(--accent-yellow);
+      border-radius: 50%;
+      color: var(--accent-yellow);
+      font-weight: bold;
+    }
+
+    // line joining one circle to the next
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: u.rem(46);
+      bottom: u.rem(6);
+      left: u.rem(19);
+      width: u.rem(2);
+      background: hsl(from var(--off-white) h s l / 0.2);
+    }
+  }
+
+  &__step-title {
+    margin-bottom: u.rem(6);
+  }
+
+  &__step-text {
+    color: var(--muted-ink);
+  }
+}
+
+// Steps fade up one after another, only for people who accept motion
+@media (prefers-reduced-motion: no-preference) {
+  .about__step {
+    opacity: 0;
+  }
+
+  .about__steps.is-visible .about__step {
+    animation: fade-from-up 0.65s ease-out forwards;
+
+    @for $i from 2 through 3 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 0.15}s;
+      }
+    }
+  }
+}

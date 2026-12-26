@@ -1,0 +1,91 @@
+@use '../util' as u;
+
+// Logo link
+.header__logo{
+    text-decoration: none;
+}
+
+// Menu icon buttons
+.header__menu{
+    padding: u.rem(8);
+    background: none;
+    border: 0;
+    color: var(--white);
+}
+
+.header__primary-nav-list a{
+    display: block;
+    text-decoration: none;
+}
+
+// Mobile drawer
+.priNav{
+
+    @include u.breakpoint(medium) {
+        position: fixed;
+        z-index: 999;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 60%;
+        overflow-y: auto;
+
+        background: var(--navy);
+
+        // hidden also removes the closed menu from the Tab order
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform .3s ease-in-out, visibility 0s .3s;
+
+        &.active{
+            visibility: visible;
+            transform: translateX(0);
+            transition: transform .3s ease-in-out;
+        }
+
+        a{
+            padding: u.rem(10) u.rem(20);
+            border-radius: 100vw;
+            color: var(--white);
+            // name each property: "all" would delay the inherited visibility
+            transition: color .3s, padding .3s, background-color .3s;
+
+            &:hover,
+            &:focus-visible{
+                padding-left: u.rem(36);
+                background: hsl(from var(--white) h s l / .12);
+                color: var(--accent-yellow);
+            }
+
+            &[aria-current="page"]{
+                color: var(--accent-yellow);
+            }
+        }
+    }
+
+    .closeMenu{
+        margin-inline: u.rem(12);
+        margin-top: u.rem(20);
+        color: var(--white);
+        transition: transform .3s ease-in-out;
+    }
+}
+
+.header{
+    &__primary-nav-list{
+        @include u.breakpoint(medium) {
+            flex-direction: column;
+            align-items: initial;
+            padding-top: u.rem(20);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .priNav,
+    .priNav.active,
+    .priNav a,
+    .overlay{
+        transition: none;
+    }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIGITS ANALYSIS TOOL BY ARYSAM</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+
+<style>
+:root{--bg:#f1f3f0;--panel:#fff;--ink:#18221e;--muted:#64706a;--line:#d9ded9;--hi:#0d6b5c;--onhi:#fff;--lo:#c0422f;--cur:#2447b8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--panel:#1b2420;--ink:#e8eeea;--muted:#92a099;--line:#2c3833;--hi:#3fc4a8;--onhi:#0b1f1a;--lo:#ef7d68;--cur:#7f9bff;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;max-width:900px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+h1{font-size:17px;margin:0;letter-spacing:-.01em}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right}
+.dot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--lo)}
+.dot.on{background:var(--hi)}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;font:inherit;font-size:15px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs em{font-style:normal;font-size:11px;background:var(--hi);color:var(--onhi);border-radius:999px;padding:1px 7px;margin-left:4px}
+.tabs em:empty{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+details summary{font-size:14px;font-weight:600;cursor:pointer}
+.set{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:13px}
+.set label{display:flex;align-items:center;gap:6px}
+input[type=number]{width:66px;font:inherit;font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.sum{font-size:14px;font-weight:600;padding:9px 11px;border-radius:10px;background:var(--bg);margin-bottom:8px}
+.sum.on{background:var(--hi);color:var(--onhi)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0}
+.hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 50px 66px 50px 58px;gap:4px;align-items:center;text-align:center}
+.hd{font-size:11px;color:var(--muted);padding:4px 0}
+.hd span:first-child,.nm{text-align:left}
+.row{border-top:1px solid var(--line);padding:9px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+.r{font-size:13px}
+.nm{font-weight:700;font-size:13px}
+.pass{color:var(--hi);font-weight:600}.fail{color:var(--lo);font-weight:600}
+.badge{font-size:11px;font-weight:600;padding:4px 0;border-radius:999px;background:var(--bg);color:var(--muted)}
+.badge.ok{background:var(--hi);color:var(--onhi)}
+.row.open{background:var(--bg);margin:0 -6px;padding:9px 6px;border-radius:8px}
+.x{display:none;margin-top:8px;font-size:12px;line-height:1.5}
+.row.open .x{display:block}
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0;position:relative}
+.dg .cur{position:absolute;pointer-events:none;background:transparent;padding:0;z-index:2;border:3px solid var(--cur);border-radius:9px;box-shadow:0 0 0 3px rgba(36,71,184,.25),0 0 12px var(--cur);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease;animation:pulse 1.2s ease-in-out infinite}
+.dg .cur::before{content:"\25BC";position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:11px;line-height:1;color:var(--cur)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(36,71,184,.12),0 0 16px var(--cur)}}
+.nowline{margin-top:4px;color:var(--muted)}
+.nowline b{color:var(--cur);font-size:15px}
+.dg div{border:1px solid var(--line);border-radius:8px;padding:4px 0;text-align:center;background:var(--panel)}
+.dg b{display:block;font-size:14px}
+.dg .g{border-color:var(--hi);color:var(--hi)}
+.dg .bad{border-color:var(--lo);color:var(--lo)}
+.fl{color:var(--lo)}
+.back{display:inline-block;color:var(--ink);font-size:13px;padding:4px 0}
+button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.back:focus-visible,.row .r:focus-visible,.tabs button:focus-visible{outline:2px solid var(--cur);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="back" href="/">&larr; Back to Arysam Traders</a>
+<div class="top">
+  <div class="top-row"><h1>DIGITS ANALYSIS TOOL BY ARYSAM</h1><div class="status"><span class="dot" id="dot"></span><span id="status">Connecting</span></div></div>
+  <nav class="tabs" id="tabs">
+    <button type="button" data-t="over" class="on" aria-pressed="true">Over 1<em id="cnt-over"></em></button>
+    <button type="button" data-t="under" aria-pressed="false">Under 8<em id="cnt-under"></em></button>
+  </nav>
+</div>
+
+<div class="card">
+  <details>
+    <summary>Thresholds</summary>
+    <div class="set">
+      <label>Losing digits below <input id="tl" type="number" min="0" max="100" step="0.1" value="10"> %</label>
+      <label>Green bar at least <input id="tg" type="number" min="0" max="100" step="0.1" value="11.5"> %</label>
+      <label>Win rate at least <input id="tw" type="number" min="0" max="100" step="0.1" value="81"> %</label>
+    </div>
+  </details>
+</div>
+
+<section class="pane on" id="pane-over">
+  <div class="sum" id="sum-over">Loading all markets...</div>
+  <div class="note" id="note-over"></div>
+  <div class="card" id="list-over"></div>
+</section>
+<section class="pane" id="pane-under">
+  <div class="sum" id="sum-under">Loading all markets...</div>
+  <div class="note" id="note-under"></div>
+  <div class="card" id="list-under"></div>
+</section>
+
+<div class="note">Every market uses its latest 1000 ticks, rolling live. The list keeps a fixed order and never re-sorts. Tap a row for every digit’s share. These numbers describe the past; each new tick is independent.</div>
+
+<script>
+const ENDPOINT = "wss://api.derivws.com/trading/v1/options/ws/public";
+const SYMS = [
+  ["R_10","Vol 10","Volatility 10"],["R_25","Vol 25","Volatility 25"],["R_50","Vol 50","Volatility 50"],["R_75","Vol 75","Volatility 75"],["R_100","Vol 100","Volatility 100"],
+  ["1HZ10V","Vol 10 (1s)","Volatility 10 (1s)"],["1HZ15V","Vol 15 (1s)","Volatility 15 (1s)"],["1HZ25V","Vol 25 (1s)","Volatility 25 (1s)"],["1HZ30V","Vol 30 (1s)","Volatility 30 (1s)"],
+  ["1HZ50V","Vol 50 (1s)","Volatility 50 (1s)"],["1HZ75V","Vol 75 (1s)","Volatility 75 (1s)"],["1HZ90V","Vol 90 (1s)","Volatility 90 (1s)"],["1HZ100V","Vol 100 (1s)","Volatility 100 (1s)"],
+  ["JD10","Jump 10","Jump 10 Index"],["JD25","Jump 25","Jump 25 Index"],["JD50","Jump 50","Jump 50 Index"],["JD75","Jump 75","Jump 75 Index"],["JD100","Jump 100","Jump 100 Index"]
+];
+const N = 1000, E = 1e-9;
+const STRATS = {
+  over:  { label: "Over 1",  lose: [0,1,2,3,4], green: [5,6,7,8,9], win: [2,3,4,5,6,7,8,9] },
+  under: { label: "Under 8", lose: [5,6,7,8,9], green: [0,1,2,3,4], win: [0,1,2,3,4,5,6,7] }
+};
+const $ = id => document.getElementById(id);
+const data = {};
+let ws, wd, retry = 0, tmr = null;
+
+function lastDigit(q, p){ const s = Number(q).toFixed(p); return +s[s.length - 1]; }
+const rng = a => a[0] + "-" + a[a.length - 1];
+
+function build(){
+  Object.entries(STRATS).forEach(([k, st]) => {
+    $("list-" + k).innerHTML =
+      `<div class="hd"><span>Market</span><span>Max ${rng(st.lose)}</span><span>Green</span><span>Win %</span><span></span></div>` +
+      SYMS.map(([s, short]) => `<div class="row" data-k="${k}" data-s="${s}"><button type="button" class="r" aria-expanded="false"><span class="nm">${short}</span><span></span><span></span><span></span><span class="badge">...</span></button><div class="x"></div></div>`).join("");
+  });
+}
+
+function evalM(d, st, t){
+  const n = d.length, c = Array(10).fill(0);
+  d.forEach(x => c[x]++);
+  const pc = c.map(v => v * 100 / n), mx = Math.max(...c);
+  const greens = [...c.keys()].filter(i => c[i] === mx);
+  const win = st.win.reduce((a, i) => a + c[i], 0) * 100 / n;
+  const maxLose = Math.max(...st.lose.map(i => pc[i]));
+  const fails = [];
+  st.lose.forEach(i => { if (!(pc[i] < t.lose - E)) fails.push("digit " + i + " at " + pc[i].toFixed(1) + "%"); });
+  const gBad = greens.filter(i => !st.green.includes(i));
+  if (gBad.length) fails.push("green bar on " + gBad.join("/") + " (needs a digit in " + rng(st.green) + ")");
+  if (pc[greens[0]] + E < t.green) fails.push("green bar " + pc[greens[0]].toFixed(1) + "% (needs " + t.green + "%+)");
+  if (win + E < t.win) fails.push("win rate " + win.toFixed(1) + "% (needs " + t.win + "%+)");
+  return { pc, greens, win, maxLose, fails, ok: !fails.length, t };
+}
+
+function detail(sym, st, r){
+  const full = SYMS.find(x => x[0] === sym)[2];
+  return `<b>${full}</b><div class="dg">` + r.pc.map((p, i) =>
+    `<div class="${r.greens.includes(i) ? "g" : st.lose.includes(i) && !(p < r.t.lose - E) ? "bad" : ""}"><b>${i}</b>${p.toFixed(1)}%</div>`).join("") + `</div>` +
+    `<div class="nowline">Latest digit: <b class="nowd">-</b></div>` +
+    (r.fails.length ? `<div class="fl">Fails: ${r.fails.join(" · ")}</div>` : "All rules met");
+}
+
+function placeCursor(row, anim){
+  const o = data[row.dataset.s], dg = row.querySelector(".dg");
+  if (!o || !o.digits || !o.digits.length || !dg) return;
+  const d = o.digits[o.digits.length - 1];
+  let c = dg.querySelector(".cur");
+  if (!c) { c = document.createElement("div"); c.className = "cur"; dg.appendChild(c); }
+  const put = i => { const el = dg.children[i]; c.style.left = el.offsetLeft + "px"; c.style.top = el.offsetTop + "px"; c.style.width = el.offsetWidth + "px"; c.style.height = el.offsetHeight + "px"; };
+  if (anim && row._last != null && row._last !== d) {
+    c.style.transition = "none"; put(row._last); void c.offsetWidth; c.style.transition = "";
+  }
+  put(d);
+  row._last = d;
+  const nd = row.querySelector(".nowd"); if (nd) nd.textContent = d;
+}
+function moveCursors(sym){
+  document.querySelectorAll('.row.open[data-s="' + sym + '"]').forEach(r => placeCursor(r, true));
+}
+
+function update(){
+  tmr = null;
+  const t = { lose: parseFloat($("tl").value), green: parseFloat($("tg").value), win: parseFloat($("tw").value) };
+  const bad = Object.values(t).some(isNaN);
+  const loaded = SYMS.filter(([s]) => data[s] && data[s].digits && data[s].digits.length >= N).length;
+  const err = SYMS.filter(([s]) => data[s] && data[s].err).length;
+  $("status").textContent = $("dot").classList.contains("on") ? "Live · " + loaded + "/" + (SYMS.length - err) + " markets ready" : $("status").textContent;
+  Object.entries(STRATS).forEach(([k, st]) => {
+    $("note-" + k).textContent = st.label + " wins on digits " + rng(st.win) + ". Rules: digits " + rng(st.lose) + " each below " + t.lose + "%, green bar in " + rng(st.green) + " at " + t.green + "% or more, win rate " + t.win + "% or more.";
+    let hits = 0, ready = 0;
+    document.querySelectorAll('.row[data-k="' + k + '"]').forEach(row => {
+      const o = data[row.dataset.s], c = row.firstChild.children, x = row.lastChild, b = c[4];
+      row.firstChild.removeAttribute("aria-label");
+      if (!o) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = "..."; b.className = "badge"; return; }
+      if (o.err) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = "N/A"; b.className = "badge"; if (row.classList.contains("open")) x.textContent = o.err; return; }
+      if (o.digits.length < N || bad) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = bad ? "Check" : o.digits.length + "/" + N; b.className = "badge"; return; }
+      ready++;
+      const r = evalM(o.digits, st, t);
+      if (r.ok) hits++;
+      c[1].textContent = r.maxLose.toFixed(1); c[1].className = r.maxLose < t.lose - E ? "pass" : "fail";
+      c[2].textContent = r.greens.join("/") + " " + r.pc[r.greens[0]].toFixed(1); c[2].className = (r.greens.every(i => st.green.includes(i)) && r.pc[r.greens[0]] + E >= t.green) ? "pass" : "fail";
+      c[3].textContent = r.win.toFixed(1); c[3].className = r.win + E >= t.win ? "pass" : "fail";
+      b.textContent = r.ok ? "SIGNAL" : r.fails.length + " ✗"; b.className = "badge" + (r.ok ? " ok" : "");
+      row._r = r;
+      row.firstChild.setAttribute("aria-label", c[0].textContent + ": highest losing digit " + c[1].textContent + "%, green bar on digit " + r.greens.join(" and ") + " at " + r.pc[r.greens[0]].toFixed(1) + "%, win rate " + c[3].textContent + "%, " + (r.ok ? "signal" : "rules failed: " + r.fails.length));
+      if (row.classList.contains("open")) { x.innerHTML = detail(row.dataset.s, st, r); placeCursor(row, true); }
+    });
+    const s = $("sum-" + k);
+    s.className = "sum" + (hits ? " on" : "");
+    s.textContent = !ready ? "Loading all markets..." : hits ? hits + " of " + ready + " markets meet every " + st.label + " rule" : "No market meets every " + st.label + " rule right now";
+    $("cnt-" + k).textContent = hits || "";
+  });
+}
+const sched = () => { if (!tmr) tmr = setTimeout(update, 500); };
+
+["tl", "tg", "tw"].forEach(id => $(id).oninput = update);
+document.addEventListener("click", e => {
+  const row = e.target.closest(".row"); if (!row) return;
+  row.classList.toggle("open");
+  row.firstChild.setAttribute("aria-expanded", row.classList.contains("open"));
+  const o = data[row.dataset.s], st = STRATS[row.dataset.k];
+  if (row.classList.contains("open")) {
+    row._last = null;
+    row.lastChild.innerHTML = o && o.err ? o.err : row._r ? detail(row.dataset.s, st, row._r) : "Still loading this market.";
+    if (row._r) placeCursor(row, false);
+  }
+});
+$("tabs").onclick = e => {
+  const b = e.target.closest("button[data-t]"); if (!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+  document.querySelectorAll(".pane").forEach(x => x.classList.toggle("on", x.id === "pane-" + b.dataset.t));
+  window.scrollTo(0, 0);
+};
+
+function setStatus(text, on){ $("status").textContent = text; $("dot").className = "dot" + (on ? " on" : ""); }
+
+function connect(){
+  if (ws) { ws.onclose = null; ws.close(); }
+  clearTimeout(wd);
+  Object.keys(data).forEach(k => delete data[k]);
+  let got = false;
+  setStatus("Connecting", false);
+  wd = setTimeout(() => { if (!got) { setStatus("No data, retrying", false); setTimeout(connect, 600); } }, 9000);
+  ws = new WebSocket(ENDPOINT);
+  ws.onopen = () => { retry = 0; SYMS.forEach(([s], i) => setTimeout(() => {
+    if (ws.readyState === 1) ws.send(JSON.stringify({ ticks_history: s, count: N, end: "latest", style: "ticks", subscribe: 1 }));
+  }, i * 120)); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    got = true; clearTimeout(wd);
+    if (m.error) {
+      const s = m.echo_req && m.echo_req.ticks_history;
+      if (s) data[s] = { err: "Not available: " + m.error.message };
+      sched(); return;
+    }
+    if (m.msg_type === "history") {
+      const s = m.echo_req.ticks_history, p = m.pip_size;
+      data[s] = { pip: p, digits: m.history.prices.map(x => lastDigit(x, p)) };
+      setStatus("Live", true);
+    } else if (m.msg_type === "tick") {
+      const o = data[m.tick.symbol]; if (!o || !o.digits) return;
+      o.pip = m.tick.pip_size;
+      o.digits.push(lastDigit(m.tick.quote, o.pip));
+      if (o.digits.length > N) o.digits.shift();
+      moveCursors(m.tick.symbol);
+    } else return;
+    sched();
+  };
+  ws.onclose = () => {
+    clearTimeout(wd);
+    setStatus(got ? "Reconnecting" : "Could not connect, retrying", false);
+    setTimeout(connect, Math.min(1000 * 2 ** retry++, 8000));
+  };
+  ws.onerror = () => ws.close();
+}
+
+build();
+update();
+connect();
+</script>
+</body>
+</html>

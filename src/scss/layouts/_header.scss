@@ -1,0 +1,111 @@
+@use '../util' as u;
+
+.header{
+    justify-content: space-between;
+    max-width: u.rem(1200);
+    margin-inline: auto;
+    animation: fade-down .6s;
+
+    @include u.breakpointUp(medium) {
+        padding-block: u.rem(4);
+    }
+
+    @include u.breakpoint(small) {
+        padding: u.rem(0);
+    }
+
+    &__logo{
+        gap: u.rem(12);
+    }
+
+    &__logo-name{
+        pointer-events: none;
+        color: var(--white);
+        font-size: u.rem(18);
+        font-weight: bold;
+        letter-spacing: u.rem(2);
+        text-transform: uppercase;
+
+        .second-name{
+            color: var(--accent-yellow);
+        }
+    }
+
+    &__logo-image{
+        display: flex;
+        padding: u.rem(4);
+        background: var(--white);
+        border-radius: 50%;
+        img{
+            width: u.rem(34);
+        }
+    }
+
+    &__primary-nav-list{
+        a{
+            font-size: u.rem(18);
+            font-weight: 600;
+            text-transform: capitalize;
+
+            @include u.breakpointUp(medium) {
+                padding: u.rem(8) u.rem(14);
+                border-radius: 100vw;
+                font-size: u.rem(15);
+                color: hsl(203, 25%, 85%);
+                transition: color .3s, background-color .3s;
+
+                &:hover,
+                &[aria-current="page"]{
+                    color: var(--white);
+                    background: hsl(from var(--white) h s l / .12);
+                }
+            }
+        }
+        
+        @include u.breakpointUp(medium) {
+            gap: u.rem(6);
+
+        }
+    }
+
+    &__menu{
+        cursor: pointer;
+        transition: .3s ease-in-out;
+
+        &.closeMenu:hover{
+            transform: scale(1.5);
+        }
+
+        @include u.breakpointUp(medium) {
+            display: none;
+        }
+    }
+
+}
+
+#header :focus-visible{
+    outline: u.rem(2) solid var(--accent-yellow);
+    outline-offset: u.rem(2);
+}
+
+#header{
+    position: sticky;
+    top: 0;
+    z-index: 888;
+    transition: padding .3s, box-shadow .3s;
+
+    &.is-scrolled{
+        padding-block: u.rem(6);
+        box-shadow: u.rem(0) u.rem(6) u.rem(20) hsl(from var(--black) h s l / .35);
+    }
+}
+
+html {
+    scroll-padding-top: u.rem(90);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header {
+        transition: none;
+    }
+}

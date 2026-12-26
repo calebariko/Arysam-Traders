@@ -1,0 +1,398 @@
+@use '../util' as u;
+
+// HERO
+
+.hero{
+
+    &__kicker{
+        font-size: u.rem(12);
+        font-weight: bold;
+        letter-spacing: u.rem(1.6);
+        text-transform: uppercase;
+    }
+
+    &__title{
+        font-size: u.rem(40);
+        line-height: 1.02;
+
+        @include u.breakpointUp(large) {
+            font-size: clamp(#{u.rem(48)}, 4.8vw, #{u.rem(68)});
+        }
+    }
+
+    &__description{
+        line-height: 1.45;
+
+        @include u.breakpointUp(large) {
+            font-size: u.rem(20);
+        }
+    }
+
+    &__btn{
+        font-size: u.rem(18);
+        font-weight: bold;
+    }
+
+    &__chip{
+        font-size: u.rem(14);
+        font-weight: bold;
+
+        strong{
+            font-size: u.rem(22);
+        }
+    }
+
+    &__note{
+        font-size: u.rem(12);
+        text-align: right;
+    }
+}
+
+// STATS
+
+.stats {
+    &__value{
+        font-size: u.rem(36);
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+
+        @include u.breakpointUp(medium) {
+            font-size: u.rem(48);
+        }
+    }
+
+    &__label{
+        font-size: u.rem(14);
+    }
+}
+
+// ABOUT
+
+.about{
+
+    &__title{
+        font-size: u.rem(40);
+        line-height: 1.3;
+
+        @include u.breakpointUp(large) {
+            font-size: u.rem(52);
+        }
+    }
+
+    &__lead{
+        font-size: u.rem(22);
+        line-height: 1.4;
+    }
+
+    &__focus{
+        font-size: u.rem(18);
+        line-height: 1.4;
+    }
+
+    &__step-title{
+        font-size: u.rem(22);
+        line-height: u.rem(40);
+    }
+
+    &__step-text{
+        font-size: u.rem(17);
+    }
+}
+
+// RESOURCES
+
+.resources {
+    &__title{
+        font-size: u.rem(40);
+        line-height: 1.3;
+ 
+        @include u.breakpointUp(large) {
+            font-size: u.rem(52);
+        }
+    }
+ 
+    &__lead{
+        font-size: u.rem(22);
+        line-height: 1.4;
+    }
+ 
+    &__desc,
+    &__note{
+        font-size: u.rem(17);
+    }
+ 
+    &__btn,
+    &__vault-head{
+        font-size: u.rem(18);
+        font-weight: bold;
+    }
+ 
+    &__total{
+        font-size: u.rem(72);
+        font-weight: bold;
+    }
+ 
+    &__count{
+        font-size: u.rem(15);
+    }
+}
+ 
+.pill-stack{
+    &__name{
+        font-size: u.rem(16);
+        font-weight: bold;
+    }
+ 
+    &__tag{
+        font-size: u.rem(12);
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+}
+
+// RESOURCES PAGE
+
+.library {
+  &__title {
+    font-size: u.rem(40);
+    line-height: 1.3;
+
+    @include u.breakpointUp(large) {
+      font-size: u.rem(52);
+    }
+  }
+
+  &__lead {
+    font-size: u.rem(18);
+    text-wrap: balance;
+  }
+
+  &__tab {
+    font-size: u.rem(17);
+    font-weight: bold;
+  }
+
+  &__count,
+  &__tag {
+    font-size: u.rem(12);
+    font-weight: bold;
+  }
+
+  &__tag {
+    letter-spacing: u.rem(1.2);
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: u.rem(18);
+    line-height: 1.3;
+
+    @include u.breakpoint(medium) {
+      font-size: u.rem(16);
+    }
+  }
+
+  &__heading {
+    font-size: u.rem(26);
+  }
+
+  &__btn {
+    font-weight: bold;
+  }
+}
+
+// BOTS
+
+.bots{
+    &__header{
+        font-size: u.rem(36);
+        text-transform: uppercase;
+
+        @include u.breakpointUp(medium) {
+            font-size: u.rem(44);
+        }
+
+        @include u.breakpointUp(large) {
+            font-size: u.rem(56);
+        }
+    }
+
+    &__bot-name{
+        font-size: u.rem(14);
+        font-weight: bold;
+        text-transform: uppercase;
+
+        @include u.breakpointUp(medium) {
+            font-size: u.rem(18);
+        }
+    }
+
+    &__btn{
+        font-size: u.rem(14);
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: u.rem(1);
+
+        @include u.breakpointUp(medium) {
+            font-size: u.rem(18);
+        }
+    }
+}
+
+// COURSES
+
+.courses {
+    &__title{
+        font-size: u.rem(40);
+        line-height: 1.3;
+
+        @include u.breakpointUp(large) {
+            font-size: u.rem(52);
+        }
+    }
+
+    &__kicker{
+        font-size: u.rem(13);
+        font-weight: bold;
+        letter-spacing: u.rem(1.4);
+        text-transform: uppercase;
+    }
+
+    &__name{
+        font-size: u.rem(28);
+        line-height: 1.25;
+    }
+
+    &__subtitle {
+        font-size: u.rem(18);
+    }
+
+    &__desc{
+        font-size: u.rem(17);
+    }
+
+    &__fact{
+        font-size: u.rem(15);
+        font-weight: bold;
+    }
+
+    &__btn{
+        font-size: u.rem(18);
+        font-weight: bold;
+    }
+}
+
+// MAIN CTA
+
+.cta {
+    &__title{
+        font-size: u.rem(36);
+        line-height: 1.2;
+        text-wrap: balance;
+
+        @include u.breakpointUp(large) {
+            font-size: u.rem(52);
+        }
+    }
+
+    &__desc{
+        font-size: u.rem(19);
+        line-height: 1.45;
+    }
+
+    &__btn,
+    &__link{
+        font-size: u.rem(18);
+        font-weight: bold;
+    }
+}
+
+// COURSE PAGE
+
+.course {
+  &__title,
+  &__heading {
+    font-size: u.rem(40);
+    line-height: 1.3;
+
+    @include u.breakpointUp(large) {
+      font-size: u.rem(52);
+    }
+  }
+
+  &__heading {
+    font-size: u.rem(30);
+
+    @include u.breakpointUp(large) {
+      font-size: u.rem(40);
+    }
+  }
+
+  &__lead {
+    font-size: u.rem(18);
+    text-wrap: balance;
+  }
+
+  &__name {
+    font-size: u.rem(32);
+
+    @include u.breakpointUp(large) {
+      font-size: u.rem(44);
+    }
+  }
+
+  &__lesson {
+    font-size: u.rem(17);
+
+    &::before {
+      font-size: u.rem(28);
+      font-weight: bold;
+      line-height: 1;
+    }
+  }
+
+  &__bonus-title {
+    font-size: u.rem(13);
+    letter-spacing: u.rem(1.4);
+    text-transform: uppercase;
+  }
+
+  &__cta {
+    font-size: u.rem(18);
+    font-weight: bold;
+  }
+}
+
+// PACKAGES
+
+.packages {
+  &__name {
+    font-size: u.rem(22);
+  }
+
+  &__price {
+    font-size: u.rem(36);
+    font-weight: bold;
+  }
+
+  &__off {
+    font-size: u.rem(12);
+  }
+
+  &__btn {
+    font-weight: bold;
+  }
+}
+
+// FOOTER
+
+.footer {
+    &__disclaimer {
+        font-size: u.rem(14);
+        line-height: 1.6;
+    }
+    &__contact {
+        font-size: u.rem(24);
+    }
+}

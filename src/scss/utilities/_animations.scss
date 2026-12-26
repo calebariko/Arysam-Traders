@@ -1,0 +1,79 @@
+@use '../util/' as u;
+
+@keyframes fade-down {
+    0%{
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-up {
+    0%{
+        opacity: 0;
+        transform: translateY(30px) scale(2);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fade-from-up {
+    0%{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(u.rem(20));
+    }
+}
+
+@keyframes hero-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes hero-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes hero-float {
+    50% {
+        transform: translateY(u.rem(-8));
+    }
+}
+
+@keyframes vault-float {
+    50% {
+        translate: 0 u.rem(-10);
+    }
+}
+
+@keyframes slide-from-right {
+    from {
+        opacity: 0;
+        transform: translateX(u.rem(48));
+    }
+}
+
+@keyframes slide-from-left {
+    from {
+        opacity: 0;
+        transform: translateX(u.rem(-48));
+    }
+}

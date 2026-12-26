@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- (Deriv login is the only way in) -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARYSAM TRADING SOFTWARE</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+<style>
+:root{--bg:#070b18;--card:#0f1730;--line:#223056;--in:#1b2540;--tx:#e8ecf8;--mu:#8b96b8;--ac:#3b82f6;--up:#10b981;--dn:#ef4444;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:14px;max-width:520px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mu{color:var(--mu);font-size:13px}
+.pl{font-size:52px;font-weight:700;text-align:center;margin:6px 0}
+.up{color:var(--up)}.dn{color:var(--dn)}
+button{font:inherit;border:0;border-radius:14px;padding:13px 26px;color:#fff;background:var(--ac)}
+button.sec{background:var(--in)}button.stop{background:#4a1520;border:1px solid #8c2a3a}
+.center{text-align:center}.center button{margin:5px}
+label{display:block;color:#9cc2ff;margin-top:14px}
+input,select{width:100%;background:var(--in);color:var(--tx);border:0;border-radius:10px;padding:12px;font:inherit;margin-top:5px}
+.tx{background:var(--in);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+#log{max-height:420px;overflow:auto}
+details summary{padding:4px 0;font-size:18px}
+#msg{color:#fbbf24;font-size:13px;min-height:18px;margin-top:8px;text-align:center}
+.back{display:inline-block;color:#9cc2ff;font-size:14px;padding:4px 0;margin-bottom:8px}
+</style></head><body>
+
+<a class="back" href="/">&larr; Back to Arysam Traders</a>
+
+<div class="card">
+  <div class="center" style="font-size:20px;font-weight:700;letter-spacing:.5px;margin-bottom:10px">ARYSAM TRADING SOFTWARE</div>
+  <div class="row"><span id="acct" class="mu">Not connected</span><span id="status"><b class="dn">Inactive</b></span></div>
+  <div class="center" style="margin-top:10px"><button id="login" style="padding:10px 20px">Log in with Deriv</button></div>
+  <div id="acctRow" style="display:none"><label>Account<select id="acctSel"></select></label></div>
+  <label style="margin-top:12px">Strategy<select id="strat">
+    <option value="under">ARYSAM: Under 8 / Under 5</option>
+    <option value="over">ARYSAM: Over 1 / Over 4</option></select></label>
+  <div class="center" style="margin-top:14px"><div class="mu">Balance</div><div id="bal" style="font-size:20px">-</div></div>
+  <div class="mu center" style="margin-top:14px">Total P/L</div>
+  <div class="pl" id="pnl">0.00</div>
+  <div class="center"><button class="sec" id="reset">Reset</button><br><button id="go">Start</button></div>
+  <div id="msg"></div>
+</div>
+
+<div class="card"><details id="set"><summary>Settings</summary>
+  <div class="mu" id="note" style="margin-top:8px"></div>
+  <label>Market<select id="symbol">
+    <option value="R_10">Volatility 10 Index</option><option value="R_25">Volatility 25 Index</option>
+    <option value="R_50">Volatility 50 Index</option><option value="R_75">Volatility 75 Index</option>
+    <option value="R_100">Volatility 100 Index</option>
+    <option value="1HZ10V">Volatility 10 (1s) Index</option><option value="1HZ15V">Volatility 15 (1s) Index</option><option value="1HZ25V">Volatility 25 (1s) Index</option><option value="1HZ30V">Volatility 30 (1s) Index</option>
+    <option value="1HZ50V">Volatility 50 (1s) Index</option><option value="1HZ75V">Volatility 75 (1s) Index</option><option value="1HZ90V">Volatility 90 (1s) Index</option>
+    <option value="1HZ100V">Volatility 100 (1s) Index</option><option value="JD10">Jump 10 Index</option><option value="JD25">Jump 25 Index</option><option value="JD50">Jump 50 Index</option><option value="JD75">Jump 75 Index</option><option value="JD100">Jump 100 Index</option></select></label>
+  <label>Stake<input id="amount" type="number" step="0.01"></label>
+  <label>Martingale multiplier<input id="mart" type="number" step="0.01"></label>
+  <label>Target profit<input id="tp" type="number"></label>
+  <label style="display:flex;gap:10px;align-items:center"><input id="fast" type="checkbox" style="width:22px;height:22px;margin:0">Trade every tick (faster)</label>
+  <div class="mu">Places a new trade on every tick, so up to 2 are open at once. The stake and digit update one trade late. Turn off to wait for each result first.</div>
+  <label>Loss limit type<select id="lossType"><option value="sl">Stop loss (total loss amount)</option><option value="cl">Consecutive losses</option></select></label>
+  <label id="slLabel">Stop loss<input id="sl" type="number" min="0" placeholder="Off if empty"></label>
+  <div class="center" style="margin-top:16px"><button id="save">Save</button></div>
+</details></div>
+
+<div class="card">
+  <div class="row"><span style="font-size:18px">Transactions</span><button class="sec" id="clear" style="padding:8px 16px">Clear</button></div>
+  <div id="log"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ST={under:{t:'DIGITUNDER',d:8,ld:5,w:'Under'},over:{t:'DIGITOVER',d:1,ld:4,w:'Over'}};
+// the Deriv app this tool logs in through
+const APP_ID='35fDlHu3POY7c2MHprT3Y';
+let cfg={fast:false,strat:'under',under:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''},over:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''}};
+try{const o=JSON.parse(localStorage.getItem('dp2')||'{}');
+  for(const k in o){if(k==='under'||k==='over')Object.assign(cfg[k],o[k]);else cfg[k]=o[k]}}catch(e){}
+delete cfg.token;delete cfg.app_id; // left over from older saved settings
+if(!cfg.fastv2){cfg.fast=false;cfg.fastv2=1}
+const S=()=>cfg[cfg.strat];
+function persist(){try{localStorage.setItem('dp2',JSON.stringify(cfg))}catch(e){}}
+persist();
+function lab(){$('slLabel').firstChild.nodeValue=$('lossType').value==='sl'?'Stop loss (stop when total loss reaches this)':'Max consecutive losses (stop after this many in a row)'}
+$('lossType').onchange=lab;
+function toForm(){
+  $('fast').checked=!!cfg.fast;$('strat').value=cfg.strat;
+  ['amount','mart','tp','symbol','lossType','sl'].forEach(k=>$(k).value=S()[k]);lab();
+  const s=ST[cfg.strat];
+  $('note').textContent='1 tick. Trades '+s.w+' '+s.d+'. After a loss: stake x multiplier and '+s.w+' '+s.ld+', until a win. Stops at target profit.';
+}
+function fromForm(){
+  cfg.fast=$('fast').checked;
+  const o=S();o.amount=+$('amount').value;o.mart=+$('mart').value;o.tp=+$('tp').value;o.symbol=$('symbol').value;o.lossType=$('lossType').value;o.sl=$('sl').value===''?'':+$('sl').value;persist();
+}
+toForm();
+$('save').onclick=()=>{fromForm();$('set').open=false;msg('Settings saved');accts=null;if(authTok)getAccts(true).catch(()=>{})};
+$('strat').onchange=()=>{fromForm();cfg.strat=$('strat').value;persist();toForm();reset()};
+
+let authTok=null,isReal=false,ws,running=false,wsReady=false,st,cur='USD';
+let curId='';
+const r2=x=>Math.round(x*100)/100;
+function msg(t){$('msg').textContent=t||''}
+function send(o){ws.send(JSON.stringify(o))}
+function reset(){const o=S();st={pnl:0,stake:o.amount,loss:0,digit:ST[cfg.strat].d,busy:false,open:new Set(),tick:null,lastBuy:null,v:cfg.pv!=null?cfg.pv:1};
+  $('pnl').textContent='0.00';$('pnl').className='pl'}
+reset();
+$('reset').onclick=()=>{if(!running){fromForm();reset()}};
+$('clear').onclick=()=>$('log').innerHTML='';
+function setRun(v){running=v;$('go').textContent=v?'Stop':'Start';$('go').className=v?'stop':'';
+  $('strat').disabled=v;$('acctSel').disabled=v;$('status').innerHTML=v?'<b class="up">Active</b>':'<b class="dn">Inactive</b>'}
+
+$('go').onclick=()=>{
+  if(running){setRun(false);msg('Stopped');return}
+  fromForm();const o=S();
+  if(!authTok){msg('Log in with Deriv first');return}
+  if(!(o.amount>0)||!(o.mart>=1)||!(o.tp>0)){$('set').open=true;msg('Check stake, multiplier and target profit');return}
+  if(o.sl!==''&&!(o.sl>0)){$('set').open=true;msg('Loss limit must be above 0, or leave it empty');return}
+  reset();setRun(true);msg('');connect()};
+
+const aid=a=>a.account_id||a.loginid||a.id;
+const isV=a=>a.account_type==='demo'||a.is_virtual==1||/^(DOT|VRT)/.test(aid(a)||'');
+const HDR=()=>({Authorization:'Bearer '+authTok,'Deriv-App-ID':APP_ID});
+const AB='https://api.derivws.com/trading/v1/options/accounts';
+let accts=null;
+async function getAccts(force){
+  if(accts&&!force)return accts;
+  const r=await fetch(AB,{headers:HDR()}),j=await r.json();
+  if(!r.ok)throw new Error(JSON.stringify(j).slice(0,160));
+  accts=[].concat(j.data||j.accounts||[]);if(!accts.length)throw new Error('No accounts found');
+  const sel=$('acctSel'),keep=sel.value;sel.innerHTML='';
+  accts.forEach(a=>{const o=document.createElement('option');o.value=aid(a);
+    o.textContent=(isV(a)?'Demo ':'REAL ')+aid(a)+(a.balance!=null?' ('+a.balance+' '+(a.currency||'')+')':'');sel.appendChild(o)});
+  const d=accts.find(isV)||accts[0];
+  sel.value=[...sel.options].some(o=>o.value===keep)?keep:aid(d);
+  $('acctRow').style.display='';return accts}
+async function newAuth(){
+  const L=await getAccts(true);
+  const a=L.find(x=>aid(x)===$('acctSel').value)||L.find(isV)||L[0],id=aid(a);
+  const r=await fetch(AB+'/'+id+'/otp',{method:'POST',headers:HDR()}),j=await r.json();
+  const url=(j.data&&j.data.url)||j.url;if(!r.ok||!url)throw new Error(JSON.stringify(j).slice(0,160));
+  return{url,id,virtual:isV(a),bal:a.balance,cur:a.currency}
+}
+
+function realAllowed(){
+  if(!(S().sl>0)){setRun(false);$('set').open=true;msg('Set a stop loss in Settings before trading a real account');return false}
+  if(!confirm('Trade with REAL money on account '+curId+'? Losses are real.')){setRun(false);msg('Stopped. No trade was placed.');return false}
+  return true}
+function subTicks(){if(cfg.fast){send({forget_all:'ticks'});send({ticks:S().symbol,subscribe:1})}}
+function ready(id,virtual,bal,c){
+  wsReady=true;isReal=!virtual;curId=id;cur=c||cur; $('acct').textContent=(virtual?'Demo ':'REAL ')+id;
+  if(bal!=null)$('bal').textContent=bal+' '+cur;
+  send({balance:1,subscribe:1});subTicks();
+  if(!virtual)msg('Real account connected. Real money is at risk.');
+  if(running&&(!isReal||realAllowed()))trade();
+}
+function onMsg(ev){
+  const d=JSON.parse(ev.data);
+  if(d.error){
+    const em=d.error.message+(d.error.details?' '+JSON.stringify(d.error.details).slice(0,160):'');
+    msg(em);
+    if(d.msg_type==='buy'){st.busy=false;st.lastBuy=null;
+      if(/validation/i.test(d.error.message)&&st.v<3&&!isReal){st.v++;if(running)trade()}
+      else if(/rate|limit|too many|busy/i.test(d.error.message)){if(running)setTimeout(trade,1200)}
+      else{setRun(false);msg('Trade rejected: '+em)}}
+    return}
+  if(d.msg_type==='balance'){$('bal').textContent=d.balance.balance+' '+d.balance.currency}
+  else if(d.msg_type==='tick'){st.tick=d.tick.epoch;if(cfg.fast)setTimeout(trade,150)}
+  else if(d.msg_type==='buy'){st.busy=false;st.open.add(d.buy.contract_id);if(/validation/i.test($('msg').textContent))msg('');if(cfg.pv!==st.v){cfg.pv=st.v;persist()}}
+  else if(d.msg_type==='proposal_open_contract'){
+    const c=d.proposal_open_contract;
+    if(c.is_sold&&st.open.has(c.contract_id)){st.open.delete(c.contract_id);settle(c)}}
+}
+async function connect(){
+  if(ws&&ws.readyState===1&&wsReady){if(isReal&&!realAllowed())return;subTicks();trade();return}
+  wsReady=false;msg('Connecting...');
+  try{
+    const info=await newAuth();
+    ws=new WebSocket(info.url);
+    ws.onopen=()=>{msg('');ready(info.id,info.virtual,info.bal,info.cur)};
+    ws.onerror=()=>{msg('Connection error');setRun(false)};
+    ws.onclose=()=>{wsReady=false;if(running){msg('Disconnected');setRun(false)}};
+    ws.onmessage=onMsg;
+  }catch(e){msg('Login failed: '+e.message);setRun(false)}
+}
+
+function trade(){
+  if(!running||st.busy||!wsReady||st.open.size>=(cfg.fast?2:1))return;
+  if(isReal&&!(S().sl>0)){setRun(false);msg('Stopped: a real account needs a stop loss');return}
+  if(cfg.fast&&st.tick!=null&&st.lastBuy===st.tick)return;
+  st.busy=true;st.lastBuy=st.tick;
+  const sy=S().symbol,b={amount:st.stake,basis:'stake',contract_type:ST[cfg.strat].t,currency:cur,duration:1,duration_unit:'t',barrier:String(st.digit)};
+  const V=[{...b,symbol:sy},{...b,underlying_symbol:sy},{...b,underlying_symbol:sy,barrier:st.digit},{...b,underlying_symbol:sy,currency:undefined}];
+  send({buy:1,price:st.stake,subscribe:1,parameters:V[st.v]});
+}
+function settle(c){
+  const s=ST[cfg.strat],o=S(),profit=+c.profit,win=profit>0;
+  st.pnl=r2(st.pnl+profit);st.loss=win?0:st.loss+1;
+  if(win){st.stake=o.amount;st.digit=s.d}
+  else{st.stake=r2(st.stake*o.mart);st.digit=s.ld}
+  const side=s.t==='DIGITOVER'?'higher than':'lower than';
+  const el=document.createElement('div');el.className='tx';
+  el.innerHTML='<div class="row"><div>Win payout if the last digit of '+(c.display_name||S().symbol)+' is strictly '+side+' '+c.barrier+
+    ' after 1 ticks.<div class="mu">'+(c.entry_tick||'')+' → '+(c.exit_tick||'')+'</div></div><b class="'+(win?'up':'dn')+'">'+profit.toFixed(2)+'</b></div>';
+  $('log').prepend(el);while($('log').children.length>50)$('log').lastChild.remove();
+  $('pnl').textContent=st.pnl.toFixed(2);$('pnl').className='pl '+(st.pnl>0?'up':st.pnl<0?'dn':'');
+  if(running&&st.pnl>=o.tp){setRun(false);msg('Target profit reached');return}
+  if(running&&o.sl!==''){
+    if(o.lossType==='sl'&&st.pnl<=-o.sl){setRun(false);msg('Stop loss reached');return}
+    if(o.lossType==='cl'&&st.loss>=o.sl){setRun(false);msg('Consecutive loss limit reached');return}}
+  if(running)trade();
+}
+
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const REDIR=location.origin+location.pathname;
+try{const t=JSON.parse(sessionStorage.getItem('dpAuth')||'null');if(t&&t.exp>Date.now())authTok=t.tok}catch(e){}
+// blue while logging in is the next step, quiet once logged in
+function loginUI(){$('login').textContent=authTok?'Log out of Deriv':'Log in with Deriv';$('login').className=authTok?'sec':''}
+loginUI();
+$('login').onclick=async()=>{
+  if(running)return;
+  if(authTok){authTok=null;accts=null;$('acctRow').style.display='none';wsReady=false;if(ws){try{ws.close()}catch(e){}}try{sessionStorage.removeItem('dpAuth')}catch(e){}loginUI();msg('Logged out');return}
+  if(!/^https?:$/.test(location.protocol)){msg('Log in with Deriv only works on the Arysam Traders website.');return}
+  try{
+    const v=b64(crypto.getRandomValues(new Uint8Array(48))),sx=b64(crypto.getRandomValues(new Uint8Array(16)));
+    const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+    sessionStorage.setItem('dpPkce',JSON.stringify({v,s:sx}));
+    location.href='https://auth.deriv.com/oauth2/auth?'+new URLSearchParams({response_type:'code',client_id:APP_ID,redirect_uri:REDIR,scope:'trade',state:sx,code_challenge:ch,code_challenge_method:'S256'});
+  }catch(e){msg('Login unavailable: '+e.message)}
+};
+(async()=>{
+  const q=new URLSearchParams(location.search),code=q.get('code');if(!code)return;
+  try{
+    const p=JSON.parse(sessionStorage.getItem('dpPkce')||'null');
+    if(!p||p.s!==q.get('state'))throw new Error('state mismatch');
+    const r=await fetch('https://auth.deriv.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({grant_type:'authorization_code',client_id:APP_ID,code,code_verifier:p.v,redirect_uri:REDIR})});
+    const j=await r.json();if(!r.ok||!j.access_token)throw new Error(JSON.stringify(j).slice(0,160));
+    authTok=j.access_token;
+    sessionStorage.setItem('dpAuth',JSON.stringify({tok:authTok,exp:Date.now()+(j.expires_in||3600)*1000-60000}));
+    msg('Logged in with Deriv. Tap Start.');getAccts(true).catch(e=>msg('Could not load accounts: '+e.message));
+  }catch(e){msg('Deriv login failed: '+e.message)}
+  history.replaceState(null,'',location.pathname);loginUI();
+})();
+$('acctSel').onchange=()=>{wsReady=false;if(ws){try{ws.close()}catch(e){}}$('acct').textContent='Not connected';$('bal').textContent='-'};
+if(authTok)getAccts().catch(()=>{});
+</script></body></html>

@@ -1,0 +1,111 @@
+@use "../util" as u;
+
+.footer {
+  background: var(--navy);
+  color: var(--very-grayish-blue);
+  text-align: center;
+
+  &__panel {
+    padding: 0 u.rem(20) u.rem(28);
+    border-top: u.rem(1) solid hsl(from var(--accent-yellow) h s l / 0.35);
+    background: color-mix(in srgb, var(--white) 3.5%, var(--navy));
+
+    @include u.breakpointUp(large) {
+      border-top-right-radius: u.rem(100);
+    }
+  }
+
+  &__disclaimer {
+    max-width: 72ch;
+    margin-inline: auto;
+    padding-block: u.rem(28);
+    border-bottom: u.rem(1) solid
+      hsl(from var(--very-grayish-blue) h s l / 0.25);
+
+    strong {
+      color: var(--accent-yellow);
+    }
+  }
+
+  &__contact {
+    padding-block: u.rem(28) u.rem(12);
+  }
+
+  &__socials {
+    display: flex;
+    justify-content: center;
+    gap: u.rem(8);
+    padding-bottom: u.rem(28);
+  }
+
+  &__social {
+    display: grid;
+    place-items: center;
+    width: u.rem(44);
+    height: u.rem(44);
+    border-radius: u.rem(8);
+
+    &:focus-visible {
+      outline: u.rem(2) solid var(--off-white);
+      outline-offset: u.rem(2);
+    }
+
+    &--soon {
+      opacity: 0.4;
+    }
+  }
+
+  &__icon {
+    width: u.rem(30);
+    height: u.rem(30);
+    fill: var(--accent-yellow);
+  }
+
+  a#{&}__social {
+    &--tiktok:is(:hover, :focus-visible) .footer__icon {
+      fill: var(--white);
+    }
+
+    &--whatsapp:is(:hover, :focus-visible) .footer__icon {
+      fill: var(--whatsapp-green);
+    }
+
+    &--mail:is(:hover, :focus-visible) .footer__icon {
+      fill: var(--mail-pink);
+    }
+
+    &--facebook:is(:hover, :focus-visible) .footer__icon {
+      fill: var(--facebook-blue);
+    }
+
+    &--youtube:is(:hover, :focus-visible) .footer__icon {
+      fill: var(--youtube-red);
+    }
+  }
+
+  &__copyright {
+    color: var(--grayish-blue);
+    font-size: u.rem(14);
+  }
+
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__icon {
+    transition:
+      translate 0.3s ease-in-out,
+      fill 0.3s ease-in-out;
+  }
+
+  a.footer__social:is(:hover, :focus-visible) .footer__icon {
+    translate: 0 u.rem(-6);
+  }
+}
