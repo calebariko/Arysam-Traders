@@ -24,21 +24,18 @@ h1{font-size:17px;margin:0;letter-spacing:-.01em}
 .tabs em{font-style:normal;font-size:11px;background:var(--hi);color:var(--onhi);border-radius:999px;padding:1px 7px;margin-left:4px}
 .tabs em:empty{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-details summary{font-size:14px;font-weight:600;cursor:pointer}
-.set{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:13px}
-.set label{display:flex;align-items:center;gap:6px}
-input[type=number]{width:66px;font:inherit;font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .pane{display:none}.pane.on{display:block}
-.sum{font-size:14px;font-weight:600;padding:9px 11px;border-radius:10px;background:var(--bg);margin-bottom:8px}
+.sum{display:flex;flex-direction:column;justify-content:center;min-height:62px;line-height:20px;font-size:14px;font-weight:600;padding:9px 11px;border-radius:10px;background:var(--bg);margin-bottom:8px} 
+.sum.quiet{background:none;color:var(--muted);font-weight:400}
+.sum .who{font-weight:400}
 .sum.on{background:var(--hi);color:var(--onhi)}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0}
-.hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 50px 66px 50px 58px;gap:4px;align-items:center;text-align:center}
-.hd{font-size:11px;color:var(--muted);padding:4px 0}
-.hd span:first-child,.nm{text-align:left}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:4px;align-items:center;text-align:center} 
+.nm{text-align:left} 
+.row:first-child{border-top:0}
 .row{border-top:1px solid var(--line);padding:9px 0;cursor:pointer;font-variant-numeric:tabular-nums}
 .r{font-size:13px}
 .nm{font-weight:700;font-size:13px}
-.pass{color:var(--hi);font-weight:600}.fail{color:var(--lo);font-weight:600}
 .badge{font-size:11px;font-weight:600;padding:4px 0;border-radius:999px;background:var(--bg);color:var(--muted)}
 .badge.ok{background:var(--hi);color:var(--onhi)}
 .row.open{background:var(--bg);margin:0 -6px;padding:9px 6px;border-radius:8px}
@@ -53,8 +50,6 @@ input[type=number]{width:66px;font:inherit;font-size:14px;padding:6px;border-rad
 .dg div{border:1px solid var(--line);border-radius:8px;padding:4px 0;text-align:center;background:var(--panel)}
 .dg b{display:block;font-size:14px}
 .dg .g{border-color:var(--hi);color:var(--hi)}
-.dg .bad{border-color:var(--lo);color:var(--lo)}
-.fl{color:var(--lo)}
 .back{display:inline-block;color:var(--ink);font-size:13px;padding:4px 0}
 button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
 .back:focus-visible,.row .r:focus-visible,.tabs button:focus-visible{outline:2px solid var(--cur);outline-offset:2px}
@@ -70,29 +65,16 @@ button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;fo
   </nav>
 </div>
 
-<div class="card">
-  <details>
-    <summary>Thresholds</summary>
-    <div class="set">
-      <label>Losing digits below <input id="tl" type="number" min="0" max="100" step="0.1" value="10"> %</label>
-      <label>Green bar at least <input id="tg" type="number" min="0" max="100" step="0.1" value="11.5"> %</label>
-      <label>Win rate at least <input id="tw" type="number" min="0" max="100" step="0.1" value="81"> %</label>
-    </div>
-  </details>
-</div>
-
 <section class="pane on" id="pane-over">
   <div class="sum" id="sum-over">Loading all markets...</div>
-  <div class="note" id="note-over"></div>
   <div class="card" id="list-over"></div>
 </section>
 <section class="pane" id="pane-under">
   <div class="sum" id="sum-under">Loading all markets...</div>
-  <div class="note" id="note-under"></div>
   <div class="card" id="list-under"></div>
 </section>
 
-<div class="note">Every market uses its latest 1000 ticks, rolling live. The list keeps a fixed order and never re-sorts. Tap a row for every digit’s share. These numbers describe the past; each new tick is independent.</div>
+<div class="note">The list keeps a fixed order and never re-sorts. Tap a row for every digit’s share. These numbers describe the past; each new tick is independent.</div>
 
 <script>
 const ENDPOINT = "wss://api.derivws.com/trading/v1/options/ws/public";
@@ -100,9 +82,11 @@ const SYMS = [
   ["R_10","Vol 10","Volatility 10"],["R_25","Vol 25","Volatility 25"],["R_50","Vol 50","Volatility 50"],["R_75","Vol 75","Volatility 75"],["R_100","Vol 100","Volatility 100"],
   ["1HZ10V","Vol 10 (1s)","Volatility 10 (1s)"],["1HZ15V","Vol 15 (1s)","Volatility 15 (1s)"],["1HZ25V","Vol 25 (1s)","Volatility 25 (1s)"],["1HZ30V","Vol 30 (1s)","Volatility 30 (1s)"],
   ["1HZ50V","Vol 50 (1s)","Volatility 50 (1s)"],["1HZ75V","Vol 75 (1s)","Volatility 75 (1s)"],["1HZ90V","Vol 90 (1s)","Volatility 90 (1s)"],["1HZ100V","Vol 100 (1s)","Volatility 100 (1s)"],
-  ["JD10","Jump 10","Jump 10 Index"],["JD25","Jump 25","Jump 25 Index"],["JD50","Jump 50","Jump 50 Index"],["JD75","Jump 75","Jump 75 Index"],["JD100","Jump 100","Jump 100 Index"]
+  ["JD10","Jump 10","Jump 10 Index"],["JD25","Jump 25","Jump 25 Index"],["JD50","Jump 50","Jump 50 Index"],["JD75","Jump 75","Jump 75 Index"]
 ];
 const N = 1000, E = 1e-9;
+const T = { lose: 10, green: 11.5, win: 81 };
+const lastSignal = {};
 const STRATS = {
   over:  { label: "Over 1",  lose: [0,1,2,3,4], green: [5,6,7,8,9], win: [2,3,4,5,6,7,8,9] },
   under: { label: "Under 8", lose: [5,6,7,8,9], green: [0,1,2,3,4], win: [0,1,2,3,4,5,6,7] }
@@ -112,38 +96,36 @@ const data = {};
 let ws, wd, retry = 0, tmr = null;
 
 function lastDigit(q, p){ const s = Number(q).toFixed(p); return +s[s.length - 1]; }
-const rng = a => a[0] + "-" + a[a.length - 1];
 
 function build(){
-  Object.entries(STRATS).forEach(([k, st]) => {
-    $("list-" + k).innerHTML =
-      `<div class="hd"><span>Market</span><span>Max ${rng(st.lose)}</span><span>Green</span><span>Win %</span><span></span></div>` +
-      SYMS.map(([s, short]) => `<div class="row" data-k="${k}" data-s="${s}"><button type="button" class="r" aria-expanded="false"><span class="nm">${short}</span><span></span><span></span><span></span><span class="badge">...</span></button><div class="x"></div></div>`).join("");
+  Object.keys(STRATS).forEach(k => {
+    $("list-" + k).innerHTML = SYMS.map(([s, short]) => `<div class="row" data-k="${k}" data-s="${s}"><button type="button" class="r" aria-expanded="false"><span class="nm">${short}</span><span class="badge">...</span></button><div class="x"></div></div>`).join("");
   });
 }
 
-function evalM(d, st, t){
-  const n = d.length, c = Array(10).fill(0);
+function evalM(d, st){
+  const c = Array(10).fill(0);
   d.forEach(x => c[x]++);
-  const pc = c.map(v => v * 100 / n), mx = Math.max(...c);
+  const pc = c.map(v => v * 100 / d.length), mx = Math.max(...c);
   const greens = [...c.keys()].filter(i => c[i] === mx);
-  const win = st.win.reduce((a, i) => a + c[i], 0) * 100 / n;
-  const maxLose = Math.max(...st.lose.map(i => pc[i]));
-  const fails = [];
-  st.lose.forEach(i => { if (!(pc[i] < t.lose - E)) fails.push("digit " + i + " at " + pc[i].toFixed(1) + "%"); });
-  const gBad = greens.filter(i => !st.green.includes(i));
-  if (gBad.length) fails.push("green bar on " + gBad.join("/") + " (needs a digit in " + rng(st.green) + ")");
-  if (pc[greens[0]] + E < t.green) fails.push("green bar " + pc[greens[0]].toFixed(1) + "% (needs " + t.green + "%+)");
-  if (win + E < t.win) fails.push("win rate " + win.toFixed(1) + "% (needs " + t.win + "%+)");
-  return { pc, greens, win, maxLose, fails, ok: !fails.length, t };
+  const win = st.win.reduce((a, i) => a + c[i], 0) * 100 / d.length;
+  let failed = st.lose.filter(i => !(pc[i] < T.lose - E)).length;
+  if (greens.some(i => !st.green.includes(i))) failed++;
+  if (pc[greens[0]] + E < T.green) failed++;
+  if (win + E < T.win) failed++;
+  return { pc, greens, failed, ok: !failed };
 }
 
-function detail(sym, st, r){
+const ago = at => {
+  const m = Math.floor((Date.now() - at) / 60000);
+  return !m ? "just now" : m < 60 ? m + " min ago" : Math.floor(m / 60) + " h " + (m % 60) + " min ago";
+};
+
+function detail(sym, r){
   const full = SYMS.find(x => x[0] === sym)[2];
   return `<b>${full}</b><div class="dg">` + r.pc.map((p, i) =>
-    `<div class="${r.greens.includes(i) ? "g" : st.lose.includes(i) && !(p < r.t.lose - E) ? "bad" : ""}"><b>${i}</b>${p.toFixed(1)}%</div>`).join("") + `</div>` +
-    `<div class="nowline">Latest digit: <b class="nowd">-</b></div>` +
-    (r.fails.length ? `<div class="fl">Fails: ${r.fails.join(" · ")}</div>` : "All rules met");
+    `<div class="${r.greens.includes(i) ? "g" : ""}"><b>${i}</b>${p.toFixed(1)}%</div>`).join("") + `</div>` +
+    `<div class="nowline">Latest digit: <b class="nowd">-</b></div>`;
 }
 
 function placeCursor(row, anim){
@@ -166,48 +148,52 @@ function moveCursors(sym){
 
 function update(){
   tmr = null;
-  const t = { lose: parseFloat($("tl").value), green: parseFloat($("tg").value), win: parseFloat($("tw").value) };
-  const bad = Object.values(t).some(isNaN);
   const loaded = SYMS.filter(([s]) => data[s] && data[s].digits && data[s].digits.length >= N).length;
   const err = SYMS.filter(([s]) => data[s] && data[s].err).length;
   $("status").textContent = $("dot").classList.contains("on") ? "Live · " + loaded + "/" + (SYMS.length - err) + " markets ready" : $("status").textContent;
   Object.entries(STRATS).forEach(([k, st]) => {
-    $("note-" + k).textContent = st.label + " wins on digits " + rng(st.win) + ". Rules: digits " + rng(st.lose) + " each below " + t.lose + "%, green bar in " + rng(st.green) + " at " + t.green + "% or more, win rate " + t.win + "% or more.";
-    let hits = 0, ready = 0;
+    let ready = 0;
+    const live = [];
     document.querySelectorAll('.row[data-k="' + k + '"]').forEach(row => {
-      const o = data[row.dataset.s], c = row.firstChild.children, x = row.lastChild, b = c[4];
+      const o = data[row.dataset.s], [name, b] = row.firstChild.children, x = row.lastChild;
       row.firstChild.removeAttribute("aria-label");
-      if (!o) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = "..."; b.className = "badge"; return; }
-      if (o.err) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = "N/A"; b.className = "badge"; if (row.classList.contains("open")) x.textContent = o.err; return; }
-      if (o.digits.length < N || bad) { c[1].textContent = c[2].textContent = c[3].textContent = "--"; b.textContent = bad ? "Check" : o.digits.length + "/" + N; b.className = "badge"; return; }
+      if (!o) { b.textContent = "..."; b.className = "badge"; return; }
+      if (o.err) { b.textContent = "N/A"; b.className = "badge"; if (row.classList.contains("open")) x.textContent = o.err; return; }
+      if (o.digits.length < N) { b.textContent = "..."; b.className = "badge"; return; }
       ready++;
-      const r = evalM(o.digits, st, t);
-      if (r.ok) hits++;
-      c[1].textContent = r.maxLose.toFixed(1); c[1].className = r.maxLose < t.lose - E ? "pass" : "fail";
-      c[2].textContent = r.greens.join("/") + " " + r.pc[r.greens[0]].toFixed(1); c[2].className = (r.greens.every(i => st.green.includes(i)) && r.pc[r.greens[0]] + E >= t.green) ? "pass" : "fail";
-      c[3].textContent = r.win.toFixed(1); c[3].className = r.win + E >= t.win ? "pass" : "fail";
-      b.textContent = r.ok ? "SIGNAL" : r.fails.length + " ✗"; b.className = "badge" + (r.ok ? " ok" : "");
+      const r = evalM(o.digits, st);
+      if (r.ok) live.push(name.textContent);
+      if (row._ok && !r.ok) lastSignal[k] = { name: name.textContent, at: Date.now() };
+      row._ok = r.ok;
+      b.textContent = r.ok ? "SIGNAL" : r.failed + " ✗"; b.className = "badge" + (r.ok ? " ok" : "");
       row._r = r;
-      row.firstChild.setAttribute("aria-label", c[0].textContent + ": highest losing digit " + c[1].textContent + "%, green bar on digit " + r.greens.join(" and ") + " at " + r.pc[r.greens[0]].toFixed(1) + "%, win rate " + c[3].textContent + "%, " + (r.ok ? "signal" : "rules failed: " + r.fails.length));
-      if (row.classList.contains("open")) { x.innerHTML = detail(row.dataset.s, st, r); placeCursor(row, true); }
+      row.firstChild.setAttribute("aria-label", name.textContent + ": " + (r.ok ? "signal" : "no signal"));
+      if (row.classList.contains("open")) { x.innerHTML = detail(row.dataset.s, r); placeCursor(row, true); }
     });
-    const s = $("sum-" + k);
-    s.className = "sum" + (hits ? " on" : "");
-    s.textContent = !ready ? "Loading all markets..." : hits ? hits + " of " + ready + " markets meet every " + st.label + " rule" : "No market meets every " + st.label + " rule right now";
+    const s = $("sum-" + k), hits = live.length, last = lastSignal[k];
+    s.className = "sum" + (hits ? " on" : ready ? " quiet" : "");
+    if (hits) {
+      s.textContent = hits + " of " + ready + " markets meet" + (hits === 1 ? "s" : "") + " every " + st.label + " rule";
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = live.join(", ");
+      s.append(who);
+    } else {
+      s.textContent = !ready ? "Loading all markets..." : last ? "Last signal: " + last.name + " · ended " + ago(last.at) : "\u00a0";
+    }
     $("cnt-" + k).textContent = hits || "";
   });
 }
 const sched = () => { if (!tmr) tmr = setTimeout(update, 500); };
 
-["tl", "tg", "tw"].forEach(id => $(id).oninput = update);
 document.addEventListener("click", e => {
   const row = e.target.closest(".row"); if (!row) return;
   row.classList.toggle("open");
   row.firstChild.setAttribute("aria-expanded", row.classList.contains("open"));
-  const o = data[row.dataset.s], st = STRATS[row.dataset.k];
+  const o = data[row.dataset.s];
   if (row.classList.contains("open")) {
     row._last = null;
-    row.lastChild.innerHTML = o && o.err ? o.err : row._r ? detail(row.dataset.s, st, row._r) : "Still loading this market.";
+    row.lastChild.innerHTML = o && o.err ? o.err : row._r ? detail(row.dataset.s, row._r) : "Still loading this market.";
     if (row._r) placeCursor(row, false);
   }
 });
@@ -224,6 +210,7 @@ function connect(){
   if (ws) { ws.onclose = null; ws.close(); }
   clearTimeout(wd);
   Object.keys(data).forEach(k => delete data[k]);
+  document.querySelectorAll(".row").forEach(r => { r._ok = false; });
   let got = false;
   setStatus("Connecting", false);
   wd = setTimeout(() => { if (!got) { setStatus("No data, retrying", false); setTimeout(connect, 600); } }, 9000);

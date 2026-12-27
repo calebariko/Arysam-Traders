@@ -89,7 +89,7 @@ export const tools = [
   {
     name: "Arysam Digits Analysis Tool",
     href: "/tools/digits-analysis.html",
-    description: "Live last-digit figures across 18 markets. No login needed.",
+    description: "Live last-digit figures across 17 markets. No login needed.",
   },
   {
     name: "Arysam Trading Software",
