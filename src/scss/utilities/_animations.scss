@@ -52,12 +52,6 @@
     }
 }
 
-@keyframes hero-float {
-    50% {
-        transform: translateY(u.rem(-8));
-    }
-}
-
 @keyframes vault-float {
     50% {
         translate: 0 u.rem(-10);

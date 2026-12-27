@@ -128,35 +128,6 @@
         stroke-linejoin: round;
     }
 
-    &__chip {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        gap: u.rem(8);
-        padding: u.rem(8) u.rem(14);
-        border-radius: u.rem(12);
-        background: var(--white);
-        color: var(--black);
-        box-shadow: 0 u.rem(10) u.rem(24) hsl(from var(--black) h s l / .4);
-
-        &--demo {
-            top: u.rem(-18);
-            right: u.rem(-6);
-        }
-
-        &--bots {
-            bottom: u.rem(-6);
-            left: u.rem(-6);
-        }
-    }
-
-    &__chip-dot {
-        width: u.rem(10);
-        height: u.rem(10);
-        border-radius: 50%;
-        background: var(--candle-up);
-    }
-
     &__note {
         margin-top: u.rem(12);
         color: var(--muted-ink);
@@ -207,17 +178,6 @@
             aspect-ratio: 520 / 360;
         }
 
-        &__chip--demo {
-            top: 12%;
-            right: 5%;
-        }
-
-        &__chip--bots {
-            left: auto;
-            right: 42%;
-            bottom: 11%;
-        }
-
         &__note {
             position: absolute;
             right: u.rem(28);
@@ -226,7 +186,6 @@
     }
 }
 
-// Motion only for visitors who have not asked to reduce it
 @media (prefers-reduced-motion: no-preference) {
     .hero {
         &__copy > * {
@@ -247,16 +206,6 @@
         &__trend {
             stroke-dasharray: 1;
             animation: hero-draw 1.6s ease-in-out .7s backwards;
-        }
-
-        &__chip {
-            animation:
-                hero-appear .5s ease-out 1.6s backwards,
-                hero-float 5s ease-in-out 2.1s infinite;
-
-            &--bots {
-                animation-delay: 1.8s, 3.6s;
-            }
         }
 
         &__btn:hover {

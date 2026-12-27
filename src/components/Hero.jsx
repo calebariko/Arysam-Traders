@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import HeroChart from "./HeroChart";
 import { GENERAL_ENQUIRY_MESSAGE, getWhatsAppUrl } from "../data/contact";
-import { bots } from "../data/resources";
 
 const WHATSAPP_URL = getWhatsAppUrl(GENERAL_ENQUIRY_MESSAGE);
 
@@ -66,15 +65,6 @@ function Hero() {
           <div className="hero__chart-area">
             <HeroChart />
           </div>
-          <ul className="hero__chips" role="list">
-            <li className="hero__chip hero__chip--demo">
-              <span className="hero__chip-dot" aria-hidden="true"></span>
-              Test on demo first
-            </li>
-            <li className="hero__chip hero__chip--bots">
-              <strong>{bots.length}</strong> free Deriv bots
-            </li>
-          </ul>
           <p className="hero__note">Illustration only</p>
         </div>
       </div>
