@@ -33,6 +33,14 @@
         font-weight: bold;
     }
 
+    &__whatsapp{
+        font-size: u.rem(15);
+
+        a{
+            font-weight: bold;
+        }
+    }
+
     &__note{
         font-size: u.rem(12);
         text-align: right;

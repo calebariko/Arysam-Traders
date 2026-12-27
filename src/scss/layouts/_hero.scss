@@ -83,6 +83,21 @@
         }
     }
 
+    &__whatsapp {
+        a {
+            color: var(--accent-yellow);
+            transition: 0.2s ease-in-out;
+
+            &:focus-visible {
+                outline: u.rem(2) solid var(--off-white);
+                outline-offset: u.rem(3);
+            }
+            &:hover {
+                color: var(--off-white);
+            }
+        }
+    }
+
     // Visual
 
     &__visual {
@@ -141,10 +156,10 @@
     @include u.breakpointUp(large) {
         padding: u.rem(40);
 
-        // the visual is positioned against the whole section, not the grid
         &__copy {
             justify-items: start;
             width: 46%;
+            grid-template-columns: minmax(0, 1fr);
             gap: u.rem(22);
             text-align: left;
         }
@@ -152,7 +167,7 @@
         &__actions {
             display: flex;
             flex-wrap: wrap;
-            width: auto;
+            width: max-content;
             max-width: none;
         }
 
@@ -192,7 +207,7 @@
             animation: hero-rise .6s ease-out backwards;
         }
 
-        @for $i from 1 through 4 {
+        @for $i from 1 through 5 {
             &__copy > :nth-child(#{$i}) {
                 animation-delay: #{$i * .08}s;
             }

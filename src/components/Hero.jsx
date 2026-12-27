@@ -1,6 +1,10 @@
 import { Link } from "react-router";
 import HeroChart from "./HeroChart";
-import { GENERAL_ENQUIRY_MESSAGE, getWhatsAppUrl } from "../data/contact";
+import {
+  DERIV_URL,
+  GENERAL_ENQUIRY_MESSAGE,
+  getWhatsAppUrl,
+} from "../data/contact";
 
 const WHATSAPP_URL = getWhatsAppUrl(GENERAL_ENQUIRY_MESSAGE);
 
@@ -39,26 +43,27 @@ function Hero() {
               Get free bots
             </Link>
             <a
-              href={WHATSAPP_URL}
+              href={DERIV_URL}
               className="hero__btn hero__btn--ghost"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp (opens in a new tab)"
+              aria-label="Create a free Deriv account (opens in a new tab)"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 30 30"
-                aria-hidden="true"
-              >
-                <path
-                  fill="currentColor"
-                  d="M15 3C8.4 3 3 8.4 3 15c0 2.3.6 4.4 1.7 6.2L3.1 27l6-1.6C10.8 26.4 12.8 27 15 27c6.6 0 12-5.4 12-12S21.6 3 15 3zm6.1 16.1c-.3.7-1.5 1.4-2 1.5-.5 0-1.1.2-3.6-.8-3-1.2-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.3 0 .5l-.6.8c-.1.1-.3.3-.1.6s.8 1.2 1.7 2c1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.3 1.5z"
-                />
-              </svg>
-              Chat on WhatsApp
+              Create a free Deriv account
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
+
+          <p className="hero__whatsapp">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp (opens in a new tab)"
+            >
+              Chat with us on WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          </p>
         </div>
 
         <div className="hero__visual">
