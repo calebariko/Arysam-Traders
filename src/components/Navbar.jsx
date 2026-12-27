@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { navLinks } from "../data/navLinks";
+import NavDropdown from "./NavDropdown";
 
-// Must match the "medium" breakpointUp value in _mixins.scss
 const DESKTOP_QUERY = "(min-width: 768.99px)";
 
 function Navbar() {
@@ -15,7 +15,7 @@ function Navbar() {
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
 
-  // ← NEW (this whole effect): slim the header once the page is scrolled
+  // Slim the header once the page is scrolled
   useEffect(() => {
     // Two thresholds stop flickering when the header changes height
     const handleScroll = () => {
@@ -30,7 +30,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Everything here applies only while the mobile menu is open
+  // While the mobile menu is open
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -45,7 +45,6 @@ function Navbar() {
 
       if (event.key !== "Tab") return;
 
-      // Keep keyboard focus inside the menu
       const items = navRef.current.querySelectorAll("a, button");
       const first = items[0];
       const last = items[items.length - 1];
@@ -110,7 +109,14 @@ function Navbar() {
           </button>
 
           <ul className="header__primary-nav-list flex" role="list">
-            {navLinks.map(({ label, to, isSection }) => {
+            {navLinks.map(({ label, to, isSection, items }) => {
+              // entries with items have a dropdown
+              if (items) {
+                return (
+                  <NavDropdown key={label} label={label} items={items} onNavigate={closeMenu} />
+                );
+              }
+
               const LinkType = isSection ? Link : NavLink;
 
               return (
