@@ -39,8 +39,8 @@
         text-transform: none;
     }
 
-    // icons are for the phone menu only
     &__icon {
+        display: block;
         flex-shrink: 0;
         color: var(--accent-yellow);
     }
@@ -94,6 +94,8 @@
         }
 
         .header__primary-nav-list &__menu a {
+            display: flex;
+            gap: u.rem(12);
             padding: u.rem(10) u.rem(14);
             border-radius: u.rem(10);
             background: none;
