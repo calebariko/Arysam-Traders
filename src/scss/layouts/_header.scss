@@ -72,8 +72,20 @@
         cursor: pointer;
         transition: .3s ease-in-out;
 
-        &.closeMenu:hover{
-            transform: scale(1.5);
+        &.closeMenu {
+            width: u.rem(44);
+            height: u.rem(44);
+            border-radius: 50%;
+
+            &:focus-visible {
+                background: hsl(from var(--white) h s l / .12);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    background: hsl(from var(--white) h s l / .12);
+                }
+            }
         }
 
         @include u.breakpointUp(medium) {

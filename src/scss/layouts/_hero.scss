@@ -85,6 +85,8 @@
 
     &__whatsapp {
         a {
+            display: inline-block;
+            padding-block: u.rem(4);
             color: var(--accent-yellow);
             transition: 0.2s ease-in-out;
 
@@ -92,8 +94,11 @@
                 outline: u.rem(2) solid var(--off-white);
                 outline-offset: u.rem(3);
             }
-            &:hover {
-                color: var(--off-white);
+
+            @media (hover: hover) {
+                &:hover {
+                    color: var(--off-white);
+                }
             }
         }
     }
