@@ -33,12 +33,11 @@
         font-weight: bold;
     }
 
-    &__chip{
-        font-size: u.rem(14);
-        font-weight: bold;
+    &__whatsapp{
+        font-size: u.rem(15);
 
-        strong{
-            font-size: u.rem(22);
+        a{
+            font-weight: bold;
         }
     }
 

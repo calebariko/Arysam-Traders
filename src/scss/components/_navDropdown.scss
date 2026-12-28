@@ -1,0 +1,178 @@
+// src/scss/components/_navDropdown.scss (NEW FILE)
+@use '../util' as u;
+
+.navDropdown {
+    position: relative;
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        gap: u.rem(6);
+        border: 0;
+        background: none;
+        cursor: pointer;
+        font: inherit;
+        font-size: u.rem(15);
+        font-weight: 600;
+        text-transform: capitalize;
+
+        svg {
+            transition: transform .2s;
+        }
+    }
+
+    &__name,
+    &__text {
+        display: block;
+    }
+
+    &__name {
+        line-height: 1.3;
+        color: var(--white);
+    }
+
+    &__text {
+        font-size: u.rem(13);
+        font-weight: 400;
+        line-height: 1.35;
+        color: var(--muted-ink);
+        text-transform: none;
+    }
+
+    &__icon {
+        display: block;
+        flex-shrink: 0;
+        color: var(--accent-yellow);
+    }
+
+    // Desktop dropdown
+    @include u.breakpointUp(medium) {
+        &__button {
+            padding: u.rem(8) u.rem(14);
+            border-radius: 100vw;
+            color: hsl(203, 25%, 85%);
+            transition: color .3s, background-color .3s;
+
+            &:hover {
+                color: var(--white);
+                background: hsl(from var(--white) h s l / .12);
+            }
+        }
+
+        &__menu {
+            position: absolute;
+            top: calc(100% + #{u.rem(10)});
+            right: 0;
+            width: u.rem(280);
+            padding: u.rem(6);
+            border: u.rem(1) solid hsl(from var(--white) h s l / .12);
+            border-radius: u.rem(14);
+            background: var(--navy);
+            box-shadow: 0 u.rem(16) u.rem(32) hsl(from var(--black) h s l / .5);
+
+            // hidden also removes the links from the Tab order
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(u.rem(-6));
+            transition: opacity .2s, transform .2s, visibility 0s .2s;
+        }
+
+        &--open &__button {
+            color: var(--white);
+            background: hsl(from var(--white) h s l / .12);
+
+            svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        &--open &__menu {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity .2s, transform .2s;
+        }
+
+        .header__primary-nav-list &__menu a {
+            display: flex;
+            gap: u.rem(12);
+            padding: u.rem(10) u.rem(14);
+            border-radius: u.rem(10);
+            background: none;
+            text-transform: none;
+
+            &:hover {
+                background: hsl(from var(--white) h s l / .12);
+            }
+        }
+    }
+
+    // Phone menu: a row that expands into a card
+    @include u.breakpoint(medium) {
+        &__button {
+            justify-content: space-between;
+            width: 100%;
+            padding: u.rem(10) u.rem(20);
+            color: var(--white);
+            font-size: u.rem(18);
+        }
+
+        &--open &__button {
+            color: var(--accent-yellow);
+
+            svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        &__menu {
+            display: none;
+            margin: u.rem(4) u.rem(12) u.rem(8);
+            padding: u.rem(6);
+            border: u.rem(1) solid hsl(from var(--white) h s l / .12);
+            border-radius: u.rem(14);
+            background: hsl(from var(--white) h s l / .04);
+        }
+
+        &--open &__menu {
+            display: block;
+        }
+
+        &__icon {
+            display: block;
+        }
+
+        .priNav &__menu a {
+            display: flex;
+            gap: u.rem(12);
+            padding: u.rem(10);
+            border-radius: u.rem(10);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 768px) {
+    .navDropdown--open .navDropdown__menu {
+        animation: fade-down .25s ease-out;
+    }
+}
+
+// tighter spacing so six items fit on small desktops
+@media (min-width: 768.99px) and (max-width: 920px) {
+    .header__primary-nav-list .header__primary-nav-list-item > a,
+    .header__primary-nav-list .navDropdown__button {
+        padding-inline: u.rem(8);
+    }
+
+    .header__primary-nav-list {
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navDropdown__menu,
+    .navDropdown--open .navDropdown__menu,
+    .navDropdown__button svg {
+        transition: none;
+    }
+}

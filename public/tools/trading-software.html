@@ -50,7 +50,7 @@ details summary{padding:4px 0;font-size:18px}
     <option value="R_100">Volatility 100 Index</option>
     <option value="1HZ10V">Volatility 10 (1s) Index</option><option value="1HZ15V">Volatility 15 (1s) Index</option><option value="1HZ25V">Volatility 25 (1s) Index</option><option value="1HZ30V">Volatility 30 (1s) Index</option>
     <option value="1HZ50V">Volatility 50 (1s) Index</option><option value="1HZ75V">Volatility 75 (1s) Index</option><option value="1HZ90V">Volatility 90 (1s) Index</option>
-    <option value="1HZ100V">Volatility 100 (1s) Index</option><option value="JD10">Jump 10 Index</option><option value="JD25">Jump 25 Index</option><option value="JD50">Jump 50 Index</option><option value="JD75">Jump 75 Index</option><option value="JD100">Jump 100 Index</option></select></label>
+    <option value="1HZ100V">Volatility 100 (1s) Index</option><option value="JD10">Jump 10 Index</option><option value="JD25">Jump 25 Index</option><option value="JD50">Jump 50 Index</option><option value="JD75">Jump 75 Index</option></select></label>
   <label>Stake<input id="amount" type="number" step="0.01"></label>
   <label>Martingale multiplier<input id="mart" type="number" step="0.01"></label>
   <label>Target profit<input id="tp" type="number"></label>
@@ -74,7 +74,7 @@ const APP_ID='35fDlHu3POY7c2MHprT3Y';
 let cfg={fast:false,strat:'under',under:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''},over:{symbol:'R_100',amount:2,mart:2,tp:607,lossType:'sl',sl:''}};
 try{const o=JSON.parse(localStorage.getItem('dp2')||'{}');
   for(const k in o){if(k==='under'||k==='over')Object.assign(cfg[k],o[k]);else cfg[k]=o[k]}}catch(e){}
-delete cfg.token;delete cfg.app_id; // left over from older saved settings
+delete cfg.token;delete cfg.app_id;
 if(!cfg.fastv2){cfg.fast=false;cfg.fastv2=1}
 const S=()=>cfg[cfg.strat];
 function persist(){try{localStorage.setItem('dp2',JSON.stringify(cfg))}catch(e){}}
