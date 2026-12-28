@@ -64,10 +64,10 @@
     }
 
     .closeMenu{
-        margin-inline: u.rem(12);
-        margin-top: u.rem(20);
+        margin-inline: u.rem(5);
+        margin-top: u.rem(13);
         color: var(--white);
-        transition: transform .3s ease-in-out;
+        transition: background-color .3s ease-in-out;
     }
 }
 

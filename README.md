@@ -21,7 +21,6 @@ npm run dev
 | `src/data` | Text, prices, links and file IDs (edit these to update the site) |
 | `src/scss` | Styles (7-1 structure) |
 | `public/images`, `public/tools` | Images and the two trading tools |
-| `outdated` | The old static site, for reference only |
 
 ## Contact
 

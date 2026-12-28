@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" href="/images/logo.png">
 
 <style>
-:root{--bg:#f1f3f0;--panel:#fff;--ink:#18221e;--muted:#64706a;--line:#d9ded9;--hi:#0d6b5c;--onhi:#fff;--lo:#c0422f;--cur:#2447b8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121816;--panel:#1b2420;--ink:#e8eeea;--muted:#92a099;--line:#2c3833;--hi:#3fc4a8;--onhi:#0b1f1a;--lo:#ef7d68;--cur:#7f9bff;color-scheme:dark}}
+:root{--bg:hsl(42,30%,95%);--panel:#fff;--ink:hsl(210,5%,8%);--muted:hsl(40,6%,38%);--line:hsl(42,18%,84%);--hi:hsl(168,75%,23%);--onhi:#fff;--lo:hsl(6,62%,45%);--cur:hsl(42,90%,29%);--gold:hsl(47,84%,53%);--on-gold:hsl(210,20%,4%);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:hsl(210,5%,8%);--panel:hsl(210,5%,11%);--ink:hsl(42,39%,94%);--muted:hsl(44,12%,71%);--line:hsl(210,4%,21%);--hi:hsl(165,50%,50%);--onhi:hsl(210,5%,8%);--lo:hsl(6,69%,65%);--cur:hsl(47,84%,53%);color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;max-width:900px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom))}
@@ -20,7 +20,7 @@ h1{font-size:17px;margin:0;letter-spacing:-.01em}
 .dot.on{background:var(--hi)}
 .tabs{display:flex;gap:6px}
 .tabs button{flex:1;font:inherit;font-size:15px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:600}
 .tabs em{font-style:normal;font-size:11px;background:var(--hi);color:var(--onhi);border-radius:999px;padding:1px 7px;margin-left:4px}
 .tabs em:empty{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -48,9 +48,9 @@ h1{font-size:17px;margin:0;letter-spacing:-.01em}
 .x{display:none;margin-top:8px;font-size:12px;line-height:1.5}
 .row.open .x{display:block}
 .dg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0;position:relative}
-.dg .cur{position:absolute;pointer-events:none;background:transparent;padding:0;z-index:2;border:3px solid var(--cur);border-radius:9px;box-shadow:0 0 0 3px rgba(36,71,184,.25),0 0 12px var(--cur);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease;animation:pulse 1.2s ease-in-out infinite}
+.dg .cur{position:absolute;pointer-events:none;background:transparent;padding:0;z-index:2;border:3px solid var(--cur);border-radius:9px;box-shadow:0 0 0 3px color-mix(in srgb,var(--cur) 25%,transparent),0 0 12px var(--cur);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease;animation:pulse 1.2s ease-in-out infinite}
 .dg .cur::before{content:"\25BC";position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:11px;line-height:1;color:var(--cur)}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(36,71,184,.12),0 0 16px var(--cur)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--cur) 12%,transparent),0 0 16px var(--cur)}}
 .nowline{margin-top:4px;color:var(--muted)}
 .nowline b{color:var(--cur);font-size:15px}
 .dg div{border:1px solid var(--line);border-radius:8px;padding:4px 0;text-align:center;background:var(--panel)}
@@ -59,6 +59,7 @@ h1{font-size:17px;margin:0;letter-spacing:-.01em}
 .back{display:inline-block;color:var(--ink);font-size:13px;padding:4px 0}
 button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
 .back:focus-visible,.row .r:focus-visible,.tabs button:focus-visible{outline:2px solid var(--cur);outline-offset:2px}
+.risk strong{color:var(--cur)}
 </style>
 </head>
 <body>
@@ -81,6 +82,7 @@ button.r{width:100%;margin:0;padding:0;border:0;background:none;color:inherit;fo
 </section>
 
 <div class="note">The list keeps a fixed order and never re-sorts. Tap a row for every digit’s share. These numbers describe the past; each new tick is independent.</div>
+<p class="note risk"><strong>Risk warning:</strong> A signal is not a prediction or a guarantee. Trading carries a high risk of loss.</p>
 
 <script>
 const ENDPOINT = "wss://api.derivws.com/trading/v1/options/ws/public";

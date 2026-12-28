@@ -5,7 +5,7 @@
 <title>ARYSAM TRADING SOFTWARE</title>
 <link rel="icon" type="image/png" href="/images/logo.png">
 <style>
-:root{--bg:#070b18;--card:#0f1730;--line:#223056;--in:#1b2540;--tx:#e8ecf8;--mu:#8b96b8;--ac:#3b82f6;--up:#10b981;--dn:#ef4444;color-scheme:dark}
+:root{--bg:hsl(210,5%,8%);--card:hsl(210,5%,11%);--line:hsl(210,4%,21%);--in:hsl(210,5%,17%);--tx:hsl(42,39%,94%);--mu:hsl(44,12%,71%);--ac:hsl(47,84%,53%);--on-ac:hsl(210,20%,4%);--up:hsl(165,50%,50%);--dn:hsl(6,69%,65%);color-scheme:dark;accent-color:var(--ac)}
 *{box-sizing:border-box}
 body{margin:0 auto;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:14px;max-width:520px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
@@ -13,16 +13,17 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,
 .mu{color:var(--mu);font-size:13px}
 .pl{font-size:52px;font-weight:700;text-align:center;margin:6px 0}
 .up{color:var(--up)}.dn{color:var(--dn)}
-button{font:inherit;border:0;border-radius:14px;padding:13px 26px;color:#fff;background:var(--ac)}
-button.sec{background:var(--in)}button.stop{background:#4a1520;border:1px solid #8c2a3a}
+button{font:inherit;border:0;border-radius:14px;padding:13px 26px;color:var(--on-ac);background:var(--ac)}
+button.sec{background:var(--in);color:var(--tx)}button.stop{color:var(--tx);background:#4a1520;border:1px solid #8c2a3a}
 .center{text-align:center}.center button{margin:5px}
-label{display:block;color:#9cc2ff;margin-top:14px}
+label{display:block;color:var(--mu);margin-top:14px}
 input,select{width:100%;background:var(--in);color:var(--tx);border:0;border-radius:10px;padding:12px;font:inherit;margin-top:5px}
 .tx{background:var(--in);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
 #log{max-height:420px;overflow:auto}
 details summary{padding:4px 0;font-size:18px}
-#msg{color:#fbbf24;font-size:13px;min-height:18px;margin-top:8px;text-align:center}
-.back{display:inline-block;color:#9cc2ff;font-size:14px;padding:4px 0;margin-bottom:8px}
+#msg{color:var(--ac);font-size:13px;min-height:18px;margin-top:8px;text-align:center}
+.back{display:inline-block;color:var(--ac);font-size:14px;padding:4px 0;margin-bottom:8px}
+.risk{color:var(--mu);font-size:12px;line-height:1.5;text-align:center;margin:4px 0}.risk strong{color:var(--ac)}
 </style></head><body>
 
 <a class="back" href="/">&larr; Back to Arysam Traders</a>
@@ -65,6 +66,8 @@ details summary{padding:4px 0;font-size:18px}
   <div class="row"><span style="font-size:18px">Transactions</span><button class="sec" id="clear" style="padding:8px 16px">Clear</button></div>
   <div id="log"></div>
 </div>
+
+<p class="risk"><strong>Risk warning:</strong> This software places trades on your account. Doubling after a loss can empty it quickly. Practise on demo first.</p>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -212,7 +215,6 @@ function settle(c){
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const REDIR=location.origin+location.pathname;
 try{const t=JSON.parse(sessionStorage.getItem('dpAuth')||'null');if(t&&t.exp>Date.now())authTok=t.tok}catch(e){}
-// blue while logging in is the next step, quiet once logged in
 function loginUI(){$('login').textContent=authTok?'Log out of Deriv':'Log in with Deriv';$('login').className=authTok?'sec':''}
 loginUI();
 $('login').onclick=async()=>{
