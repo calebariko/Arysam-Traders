@@ -30,13 +30,19 @@ h1{font-size:17px;margin:0;letter-spacing:-.01em}
 .sum .who{font-weight:400}
 .sum.on{background:var(--hi);color:var(--onhi)}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0}
-.r{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:4px;align-items:center;text-align:center} 
+.hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px 68px;gap:4px;align-items:center;text-align:center}
+.hd{font-size:11px;color:var(--muted);padding:4px 0}
+.hd span:first-child{text-align:left}
+.nm~span:not(.badge){color:var(--muted)}
 .nm{text-align:left} 
-.row:first-child{border-top:0}
 .row{border-top:1px solid var(--line);padding:9px 0;cursor:pointer;font-variant-numeric:tabular-nums}
 .r{font-size:13px}
 .nm{font-weight:700;font-size:13px}
-.badge{font-size:11px;font-weight:600;padding:4px 0;border-radius:999px;background:var(--bg);color:var(--muted)}
+@media (max-width:359px){.hd,.r{grid-template-columns:minmax(0,1fr) 44px 50px 34px 60px;gap:2px}.r,.nm{font-size:12px}.hd{font-size:10px;white-space:nowrap}}
+.badge{font-size:11px;font-weight:600;padding:4px 0;border-radius:999px;background:var(--bg);color:var(--ink)}
+.badge.wait{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.badge.wait{animation:none}}
 .badge.ok{background:var(--hi);color:var(--onhi)}
 .row.open{background:var(--bg);margin:0 -6px;padding:9px 6px;border-radius:8px}
 .x{display:none;margin-top:8px;font-size:12px;line-height:1.5}
@@ -96,10 +102,13 @@ const data = {};
 let ws, wd, retry = 0, tmr = null;
 
 function lastDigit(q, p){ const s = Number(q).toFixed(p); return +s[s.length - 1]; }
+const rng = a => a[0] + "-" + a[a.length - 1];
 
 function build(){
-  Object.keys(STRATS).forEach(k => {
-    $("list-" + k).innerHTML = SYMS.map(([s, short]) => `<div class="row" data-k="${k}" data-s="${s}"><button type="button" class="r" aria-expanded="false"><span class="nm">${short}</span><span class="badge">...</span></button><div class="x"></div></div>`).join("");
+  Object.entries(STRATS).forEach(([k, st]) => {
+    $("list-" + k).innerHTML =
+      `<div class="hd"><span>Market</span><span>Max ${rng(st.lose)}</span><span>Green</span><span>Win %</span><span></span></div>` +
+      SYMS.map(([s, short]) => `<div class="row" data-k="${k}" data-s="${s}"><button type="button" class="r" aria-expanded="false"><span class="nm">${short}</span><span></span><span></span><span></span><span class="badge">...</span></button><div class="x"></div></div>`).join("");
   });
 }
 
@@ -109,11 +118,9 @@ function evalM(d, st){
   const pc = c.map(v => v * 100 / d.length), mx = Math.max(...c);
   const greens = [...c.keys()].filter(i => c[i] === mx);
   const win = st.win.reduce((a, i) => a + c[i], 0) * 100 / d.length;
-  let failed = st.lose.filter(i => !(pc[i] < T.lose - E)).length;
-  if (greens.some(i => !st.green.includes(i))) failed++;
-  if (pc[greens[0]] + E < T.green) failed++;
-  if (win + E < T.win) failed++;
-  return { pc, greens, failed, ok: !failed };
+  const maxLose = Math.max(...st.lose.map(i => pc[i]));
+  const ok = maxLose < T.lose - E && greens.every(i => st.green.includes(i)) && pc[greens[0]] + E >= T.green && win + E >= T.win;
+  return { pc, greens, win, maxLose, ok };
 }
 
 const ago = at => {
@@ -155,19 +162,21 @@ function update(){
     let ready = 0;
     const live = [];
     document.querySelectorAll('.row[data-k="' + k + '"]').forEach(row => {
-      const o = data[row.dataset.s], [name, b] = row.firstChild.children, x = row.lastChild;
+      const o = data[row.dataset.s], [name, max, green, winCell, b] = row.firstChild.children, x = row.lastChild;
+      const fill = (a, g, w) => { max.textContent = a; green.textContent = g; winCell.textContent = w; };
       row.firstChild.removeAttribute("aria-label");
-      if (!o) { b.textContent = "..."; b.className = "badge"; return; }
-      if (o.err) { b.textContent = "N/A"; b.className = "badge"; if (row.classList.contains("open")) x.textContent = o.err; return; }
-      if (o.digits.length < N) { b.textContent = "..."; b.className = "badge"; return; }
+      if (!o) { fill("--", "--", "--"); b.textContent = "..."; b.className = "badge"; return; }
+      if (o.err) { fill("--", "--", "--"); b.textContent = "N/A"; b.className = "badge"; if (row.classList.contains("open")) x.textContent = o.err; return; }
+      if (o.digits.length < N) { fill("--", "--", "--"); b.textContent = "..."; b.className = "badge"; return; }
       ready++;
       const r = evalM(o.digits, st);
       if (r.ok) live.push(name.textContent);
       if (row._ok && !r.ok) lastSignal[k] = { name: name.textContent, at: Date.now() };
       row._ok = r.ok;
-      b.textContent = r.ok ? "SIGNAL" : r.failed + " ✗"; b.className = "badge" + (r.ok ? " ok" : "");
+      fill(r.maxLose.toFixed(1), r.greens.join("/") + " " + r.pc[r.greens[0]].toFixed(1), r.win.toFixed(1));
+      b.textContent = r.ok ? "SIGNAL" : "Watching"; b.className = "badge " + (r.ok ? "ok" : "wait");
       row._r = r;
-      row.firstChild.setAttribute("aria-label", name.textContent + ": " + (r.ok ? "signal" : "no signal"));
+      row.firstChild.setAttribute("aria-label", name.textContent + ": highest " + rng(st.lose) + " digit " + max.textContent + "%, green " + green.textContent + "%, win " + winCell.textContent + "%, " + (r.ok ? "signal" : "watching"));
       if (row.classList.contains("open")) { x.innerHTML = detail(row.dataset.s, r); placeCursor(row, true); }
     });
     const s = $("sum-" + k), hits = live.length, last = lastSignal[k];
